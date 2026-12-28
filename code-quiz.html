@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz Code p5.js</title>
+<meta name="claude:search" content="Quiz de révision en français sur la programmation p5.js : 76 questions (QCM, vrai/faux, prédiction et correction de code, questions ouvertes) avec corrections détaillées. On s'entraîne par thème, on revoit ses erreurs ou on passe un examen blanc chronométré de 20 questions. Bandeau et blocs de code jaunes, texte noir.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171717);--ink:light-dark(#141414,#f3f3f0);--mut:light-dark(#5a5a55,#b3b3ab);--line:light-dark(#d5d5cd,#44443f);--soft:light-dark(#f3f3ec,#24241f);--y:#f2df12;--pk:light-dark(#c9104f,#ff6f9c);--ok:light-dark(#0b6b43,#5fd19c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0}
+.w{max-width:1120px;margin:auto;padding-inline:20px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1.5px solid var(--ink);background:none;border-radius:6px;padding:8px 16px;font-weight:600}
+button.go{background:var(--ink);color:var(--bg)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div style="background:#1b2350;font:16px/1.3 system-ui,sans-serif"><a href="./" style="display:inline-block;color:#fff;padding:12px max(16px,4vw);text-decoration:none">← Tous les cours</a></div>
+<style>
+header{background:var(--y);color:#141414;padding:24px 0 0}
+header h1{font-size:clamp(30px,5vw,44px)}header p{margin:8px 0 18px;max-width:62ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}.tabs button{border:0;border-radius:6px 6px 0 0;color:#141414}
+.tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header><div class="w"><h1>Quiz Code p5.js</h1><p>Exécute chaque code dans ta tête, un brouillon à la main, avant de répondre.</p>
+<div class="tabs"><button id="m-train">Entraînement</button><button id="m-err">Mes erreurs</button><button id="m-exam">Examen blanc</button><button id="m-stat">Résultats</button></div></div></header>
+<style>
+main{padding-block:24px 64px}
+.f{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}.f label{display:grid;gap:4px;font-size:14px;color:var(--mut);flex:1 1 190px}
+select,input[type=text],textarea{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:16px}
+textarea{min-height:130px;font-family:"IBM Plex Mono",monospace;font-size:16px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin-bottom:10px}
+.q h2{font-size:clamp(20px,2.6vw,25px);line-height:1.3;margin-bottom:16px;max-width:44em;font-weight:500}
+.g{display:grid;gap:20px}@media(min-width:900px){.g.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+pre{margin:0;background:var(--y);color:#141414;padding:16px;border-radius:6px;font:15px/1.55 "IBM Plex Mono",monospace;overflow-x:auto;align-self:start}
+.o{display:grid;gap:8px;align-content:start}.o.pic{grid-template-columns:repeat(2,minmax(0,1fr))}
+.o button{text-align:left;font-weight:400;border-color:var(--line);display:flex;gap:10px;align-items:flex-start;overflow-wrap:anywhere}
+.o button b{flex:none}.o button:hover:enabled{border-color:var(--ink)}.o button:disabled{opacity:1}
+.o .sel{border-color:var(--ink);background:var(--soft)}.o .ok{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.o .no{border-color:var(--pk);box-shadow:inset 0 0 0 1px var(--pk)}
+.o i{margin-left:auto;font-style:normal;font-weight:600;flex:none}.ok i{color:var(--ok)}.no i{color:var(--pk)}
+.pic button{flex-wrap:wrap}.pic button span{flex:1 1 0}.pic button i{margin:0;flex:1 0 100%}
+.o svg{width:100%;max-width:170px;display:block}.mono{font-family:"IBM Plex Mono",monospace;font-size:15px}
+.fb{margin-top:20px;background:var(--soft);border-radius:6px;padding:16px 18px;max-width:52em}.fb p{margin:6px 0}.fb strong.ok{color:var(--ok)}.fb strong.no{color:var(--pk)}
+.fb label{display:flex;gap:10px;align-items:flex-start;padding:7px 0}.fb input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--pk)}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.big{font:700 56px/1 "Space Grotesk",sans-serif;margin:4px 0 10px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:8px 0}.bar div{background:var(--soft);height:18px;border-radius:3px}.bar div i{display:block;height:100%;background:var(--y);border-radius:3px;box-shadow:inset 0 0 0 1px #0003}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rev{border-top:1.5px solid var(--line);padding:22px 0}
+</style>
+<main class="w" id="app"></main>
+<script>
+{
+// k : qcm (bonne réponse = première option, mélangée à l'affichage), vf, pred (réponse à taper), corr (correction de code), open
+// p:1 = priorité B (matière vue seulement dans les notes 2024 ou les anciennes questions) ; v = sortie vérifiée par exécution
+const Q=[
+{id:'t1',t:'Théorie',k:'qcm',q:"Quelle définition correspond à un algorithme ?",o:["Une suite finie d'étapes, dans un ordre déterminé, qui donne un résultat à partir de données","Un programme écrit en JavaScript qui s'exécute en continu dans un navigateur web","Une formule mathématique inventée par George Boole pour calculer avec vrai et faux","Une intelligence artificielle qui apprend ses propres règles à partir de données"],e:"Un algorithme n'est pas propre à l'informatique : la recette du quatre-quarts en est un. Apprendre ses règles à partir de données décrit seulement les algorithmes implicites."},
+{id:'t2',t:'Théorie',k:'qcm',q:"Vous cherchez un nombre entre 1 et 1 000 000 en coupant l'intervalle en deux à chaque essai. Combien d'essais faut-il au maximum ?",o:["20","50","1 000","500 000"],e:"C'est la recherche dichotomique. Chaque essai élimine la moitié des possibilités : 7 essais pour 100, 10 pour 1 000, 20 pour 1 000 000."},
+{id:'t3',t:'Théorie',k:'vf',q:"Dans un algorithme implicite, l'humain écrit lui-même toute la logique.",a:false,e:"C'est l'inverse. Dans un algorithme explicite, l'humain écrit toute la logique. Un algorithme implicite déduit ses règles à partir de données."},
+{id:'t4',t:'Théorie',k:'open',q:"Expliquez pourquoi il reste utile d'apprendre à coder alors que des IA produisent du code.",m:["Juger ce que la machine produit et voir l'écart avec la demande","La plupart des objets médiatiques contiennent du code ou en sont issus","Dépasser la logique et les limites imposées par les logiciels","Développer la pensée algorithmique : découper un problème complexe en tâches simples"],e:"Deux ou trois de ces arguments, chacun illustré par un exemple concret, forment une réponse complète."},
+{id:'t5',t:'Théorie',k:'open',q:"Montrez, avec la recette du quatre-quarts, qu'un algorithme contient déjà les notions de base de la programmation.",m:["Des données en entrée : les ingrédients","Une condition : manque-t-il un ingrédient ?","Une boucle : casser un œuf, quatre fois","Un résultat : le gâteau","L'ordre des étapes compte : le changer fait rater le résultat"],e:"Relie chaque étape de la recette à un mot du cours : donnée, condition, boucle, résultat."},
+
+{id:'f1',t:'Formes',k:'qcm',q:"Dans un sketch de 400 × 400, quelle instruction dessine un cercle de 80 px de diamètre centré au milieu du bord droit ?",o:["circle(400, 200, 80);","circle(200, 400, 80);","circle(400, 200, 40);","circle(360, 200, 80);"],e:"Bord droit : x = 400. Milieu vertical : y = 200. Le 3e paramètre est le diamètre, pas le rayon. La moitié du cercle sort du sketch."},
+{id:'f2',t:'Formes',k:'qcm',q:"Quel rendu correspond à ce code ?",c:`background(220);
+circle(200, 200, 100);
+square(200, 200, 100);`,o:["#c200,200,50 r200,200,100,100","#r200,200,100,100 c200,200,50","#r150,150,100,100 c200,200,50","#c200,200,50 r150,150,100,100"],e:"Le cercle est centré en (200, 200) ; le carré a son coin supérieur gauche en (200, 200). Le carré est dessiné en dernier : il passe devant."},
+{id:'f3',t:'Formes',k:'vf',q:"Dans un sketch de 400 × 400, le point (0, 400) est le coin inférieur gauche.",a:true,e:"x = 0 est à gauche, y = 400 est en bas, car l'axe y descend."},
+{id:'f4',t:'Formes',k:'qcm',q:"Avec angleMode(DEGREES), où se trouve l'angle 90 dans arc() ?",o:["En bas","En haut","À gauche","À droite"],e:"0 est à droite, puis on tourne dans le sens horloger : 90 en bas, 180 à gauche, 270 en haut."},
+{id:'f5',t:'Formes',k:'corr',q:"Ce code doit dessiner un carré de 100 px exactement centré dans un sketch de 400 × 400. Quelle ligne le corrige ?",c:`background(220);
+square(200, 200, 100);`,o:["square(150, 150, 100);","square(200, 200, 50);","square(100, 100, 200);","square(250, 250, 100);"],e:"square() part du coin supérieur gauche. Pour centrer, on recule de la moitié du côté : 200 - 50 = 150."},
+{id:'f6',t:'Formes',k:'corr',q:"Ce sketch provoque une erreur. Pourquoi ?",c:`function setup() {
+  CreateCanvas(400, 400);
+}
+
+function draw() {
+  background(220);
+}`,o:["Le nom de la fonction ne respecte pas la casse","background() doit s'écrire dans setup()","Il manque un paramètre à la première fonction","draw() doit être écrit avant setup()"],e:"p5 distingue majuscules et minuscules : la fonction s'appelle createCanvas()."},
+
+{id:'s1',t:'setup et draw',k:'qcm',q:"On déplace la souris au-dessus du sketch. Que voit-on ?",c:`function setup() {
+  createCanvas(400, 400);
+  background(220);
+}
+
+function draw() {
+  circle(mouseX, mouseY, 50);
+}`,o:["Une traînée de cercles le long du trajet","Un seul cercle, qui suit la souris sans trace","Uniquement le fond gris, sans aucun cercle","Un cercle immobile au centre du sketch"],e:"background() n'est exécuté qu'une fois. Rien n'efface les cercles précédents : ils s'accumulent."},
+{id:'s2',t:'setup et draw',k:'vf',q:"Si on écrit background(220) en dernière ligne de draw(), les formes dessinées avant restent visibles.",a:false,e:"background() repeint tout le sketch, et l'écran ne s'affiche qu'à la fin du passage. On ne voit que le fond."},
+{id:'s3',t:'setup et draw',k:'qcm',q:"noLoop() est écrit dans setup(). Combien de fois draw() s'exécute-t-il au lancement ?",o:["Une fois","Aucune fois","60 fois, puis il s'arrête","En continu"],e:"noLoop() arrête la répétition, pas le premier passage. redraw() permet ensuite un passage supplémentaire."},
+{id:'s4',t:'setup et draw',k:'open',q:"Comparez setup() et draw() : rôle, nombre d'exécutions et contenu typique de chacun.",m:["setup() s'exécute une seule fois, au lancement","draw() s'exécute en boucle, environ 60 fois par seconde","setup() contient createCanvas(), colorMode(), angleMode()","draw() contient background(), les formes et la mise à jour des variables","Chaque passage de draw() produit une image complète : c'est ce qui crée l'animation"],e:"Pense à citer les deux nombres : une fois, et 60 fois par seconde."},
+
+{id:'c1',t:'Couleurs',k:'qcm',q:"Quel est le remplissage obtenu avec fill(0, 255) ?",o:["Noir opaque","Vert pur","Cyan","Noir invisible"],e:"Deux nombres = un gris (0, noir) + une opacité (255, opaque). Le vert s'écrirait fill(0, 255, 0)."},
+{id:'c2',t:'Couleurs',k:'qcm',q:"Quelle description correspond au rendu ?",c:`background(0, 0, 255);
+fill(255, 255, 0);
+stroke(255, 0, 0);
+circle(200, 200, 150);`,o:["Cercle jaune, contour rouge, fond bleu","Cercle rouge, contour jaune, fond bleu","Cercle bleu, contour rouge, fond jaune","Cercle vert, contour rouge, fond bleu"],e:"background = fond, fill = intérieur, stroke = contour. Rouge + vert donne du jaune à l'écran."},
+{id:'c3',t:'Couleurs',k:'pred',q:"Combien de couleurs différentes le mode RVB permet-il ? (nombre exact)",r:["16777216"],e:"256 × 256 × 256 = 16 777 216. Les notes indiquent par erreur 16 777 217."},
+{id:'c4',t:'Couleurs',k:'qcm',q:"Le sketch est en colorMode(HSB). Quelle instruction donne un vert vif ?",o:["fill(120, 100, 100);","fill(0, 255, 0);","fill(240, 100, 100);","fill(120, 0, 100);"],e:"Teinte 120 = vert, saturation et luminosité à 100. Avec une saturation de 0, on obtient du blanc. 240 est le bleu."},
+{id:'c5',t:'Couleurs',k:'vf',q:"En mode HSB, une luminosité de 0 donne toujours du noir, quelle que soit la teinte.",a:true,e:"Sans lumière, ni la teinte ni la saturation n'ont d'effet."},
+{id:'c6',t:'Couleurs',k:'qcm',q:"De quelle couleur est le deuxième cercle ?",c:`fill(255, 0, 0);
+circle(100, 200, 80);
+stroke(0, 0, 255);
+circle(300, 200, 80);`,o:["Rouge à contour bleu","Blanc à contour bleu","Bleu à contour noir","Rouge à contour noir"],e:"fill() reste actif jusqu'au prochain fill(). stroke() ne change que le contour des formes dessinées ensuite."},
+{id:'c7',t:'Couleurs',k:'corr',q:"On veut un cercle rouge à moitié transparent en RVB, mais le code donne un cercle invisible à contour noir. Quelle ligne corrige ?",c:`fill(255, 0);
+circle(200, 200, 100);`,o:["fill(255, 0, 0, 127);","fill(255, 127);","fill(255, 0, 0, 0.5);","fill(127, 0, 0);"],e:"Il faut 4 nombres : rouge, vert, bleu, opacité. En RVB, l'opacité va de 0 à 255 ; 0.5 serait presque invisible. L'échelle 0 à 1 vaut en HSB."},
+
+{id:'v1',t:'Variables',k:'pred',q:"Que vaut b à la fin ?",c:`let a = 5;
+let b = a * 2;
+a = a + b;
+b = b - 1;
+a++;
+print(b);`,r:['9'],v:'9',e:"b reçoit 10, puis 10 - 1 = 9. Les changements de a (15, puis 16) ne touchent plus b."},
+{id:'v2',t:'Variables',k:'pred',q:"Qu'affiche la console ?",c:`let x = 3;
+x = x * 2;
+x = x + 4;
+x--;
+print(x);`,r:['9'],v:'9',e:"3, puis 6, puis 10, puis 9."},
+{id:'v3',t:'Variables',k:'qcm',q:"Quel nom de variable est refusé ?",o:["let 2vitesses;","let vitesse2;","let _vitesse;","let vitesseMax;"],e:"Un nom ne commence jamais par un chiffre. Il peut en contenir ensuite."},
+{id:'v4',t:'Variables',k:'corr',q:"Le cercle devrait avancer, mais il reste immobile. Que faut-il faire ?",c:`function setup() {
+  createCanvas(400, 400);
+}
+
+function draw() {
+  background(220);
+  let x = 0;
+  circle(x, 200, 50);
+  x = x + 2;
+}`,o:["Déplacer let x = 0; en haut du code, hors de tout bloc","Déplacer let x = 0; dans setup()","Remplacer x = x + 2; par x++;","Supprimer background(220);"],e:"Déclarée dans draw(), x repart de 0 à chaque image. Dans setup(), elle serait locale à setup() et provoquerait une erreur dans draw(). Il faut une variable globale."},
+{id:'v5',t:'Variables',k:'vf',q:"Une variable déclarée avec let dans setup() peut être utilisée dans draw().",a:false,e:"Elle est locale à setup(). L'utiliser dans draw() provoque une erreur."},
+{id:'v6',t:'Variables',k:'pred',q:"Que vaut r ?",c:`let r = 2 + 3 * 4 - 10 / 5;
+print(r);`,r:['12'],v:'12',e:"* et / d'abord : 3 × 4 = 12 et 10 / 5 = 2. Ensuite 2 + 12 - 2 = 12."},
+{id:'v7',t:'Variables',k:'corr',q:"Pourquoi le cercle n'est-il pas au centre ?",c:`let x = 0;
+
+function setup() {
+  x = width / 2;
+  createCanvas(400, 400);
+}
+
+function draw() {
+  background(220);
+  circle(x, 200, 50);
+}`,o:["width est lu avant createCanvas() : il faut inverser les deux lignes","width / 2 donne la moitié de la hauteur : il faut height / 2","x est locale à setup() : il faut la déclarer dans draw()","Le 3e paramètre de circle() doit valoir x"],e:"width et height ne contiennent la taille du sketch qu'après createCanvas(). Écris x = width / 2 juste après."},
+{id:'v8',t:'Variables',k:'open',q:"Expliquez la différence entre une variable globale et une variable locale. Dans quel cas utiliser chacune ?",m:["Globale : déclarée hors de tout bloc, utilisable partout","Locale : déclarée dans un bloc { }, utilisable seulement dans ce bloc","Globale pour une valeur qui évolue d'une image à l'autre, comme une position","Locale pour une valeur recalculée à chaque fois","Une locale déclarée dans draw() est recréée à chaque image"],e:"Un exemple d'animation (le cercle qui avance ou reste immobile) rend la réponse très claire."},
+{id:'v9',t:'Variables',k:'pred',p:1,q:"Que vaut n ? (% donne le reste de la division)",c:`let n = 17 % 5;
+print(n);`,r:['2'],v:'2',e:"17 = 5 × 3 + 2 : le reste est 2."},
+
+{id:'i1',t:'Conditions',k:'pred',q:"Combien vaut x à la fin ?",c:`let x = 10;
+if (x > 10) {
+  x = x + 5;
+}
+if (x <= 10) {
+  x = x - 4;
+}
+if (x === 6) {
+  x = x * 3;
+}
+print(x);`,r:['18'],v:'18',e:"10 > 10 est faux. 10 <= 10 est vrai : x = 6. 6 === 6 est vrai : x = 18. Les if sont séparés, donc tous testés."},
+{id:'i2',t:'Conditions',k:'pred',q:"Qu'affiche la console ?",c:`let note = 14;
+if (note >= 10) {
+  print("réussi");
+} else if (note >= 12) {
+  print("satisfaction");
+} else {
+  print("échec");
+}`,r:['réussi','reussi','"réussi"'],v:'réussi',e:"Le premier test vrai gagne : 14 >= 10. Le test >= 12 n'est jamais fait. Il faudrait aller du seuil le plus haut au plus bas."},
+{id:'i3',t:'Conditions',k:'qcm',q:"a = 5, b = 12, c = 12. Quelle condition est vraie ?",o:["a > 5 || b === c","a >= 5 && b < c","a > 5 && b === c","a < 5 || b !== c"],e:"b === c est vrai, et avec || un seul test vrai suffit. Avec &&, les deux doivent l'être."},
+{id:'i4',t:'Conditions',k:'qcm',q:"Une bande est dessinée avec rect(0, 150, 400, 100). Quel test détecte la souris dessus ?",o:["mouseY > 150 && mouseY < 250","mouseY > 150 && mouseY < 100","mouseY > 150 || mouseY < 250","mouseX > 150 && mouseX < 250"],e:"La bande est horizontale : elle va de y = 150 à y = 150 + 100 = 250. On teste donc mouseY, entre deux limites."},
+{id:'i5',t:'Conditions',k:'vf',q:"if (x = 3) provoque une erreur et arrête le sketch.",a:false,e:"Un seul = range 3 dans x. Comme 3 est considéré comme vrai, le bloc s'exécute toujours, sans erreur. Pour comparer, écris ===."},
+{id:'i6',t:'Conditions',k:'pred',q:"Combien vaut x à la fin ?",c:`let x = 1;
+let a = 6;
+let b = 4;
+if (a >= b) {
+  x = a - b;
+  if (x > 2) {
+    x = x * 10;
+  }
+}
+if (x === 2) {
+  x = x + 1;
+}
+print(x);`,r:['3'],v:'3',e:"6 >= 4 est vrai : x = 2. 2 > 2 est faux. 2 === 2 est vrai : x = 3."},
+{id:'i7',t:'Conditions',k:'qcm',q:"Qu'affiche la console ?",c:`let a = 8;
+if (a < 5) {
+  if (a > 2) {
+    print("A");
+  } else {
+    print("B");
+  }
+} else {
+  print("C");
+}`,o:["C","B","A","Rien"],v:'C',e:"8 < 5 est faux : tout le premier bloc est ignoré, y compris son else intérieur. On exécute le else extérieur."},
+{id:'i8',t:'Conditions',k:'corr',q:"Le cercle doit rebondir quand son bord droit touche le bord du sketch, mais il s'enfonce à moitié. Quel test corrige ?",c:`let rayon = 20;
+// dans draw() :
+circle(x, 200, rayon * 2);
+x = x + vitesse;
+if (x > width) {
+  vitesse = -vitesse;
+}`,o:["if (x > width - rayon)","if (x > width + rayon)","if (x > rayon)","if (x === width)"],e:"x est le centre. Le bord touche quand le centre est à un rayon du bord : width - rayon."},
+{id:'i9',t:'Conditions',k:'qcm',q:"Au lancement le cercle est orange. On clique, puis on relâche. Quelle est sa couleur ?",c:`function setup() {
+  createCanvas(400, 400);
+}
+
+function draw() {
+  background(220);
+  if (mouseIsPressed) {
+    fill(255);
+  } else {
+    fill(255, 120, 0);
+  }
+  circle(200, 200, 150);
+}`,o:["Orange","Blanc","Gris","Il alterne entre orange et blanc"],e:"Ici le else remet l'orange à chaque image dès que le bouton est relâché. Sans else, le cercle resterait blanc."},
+
+{id:'b1',t:'Boucles',k:'pred',q:"Combien de tours fait cette boucle ?",c:`let n = 0;
+for (let i = 0; i < 20; i = i + 3) {
+  n++;
+}
+print(n);`,r:['7'],v:'7',e:"i = 0, 3, 6, 9, 12, 15, 18 : 7 tours. 21 < 20 est faux."},
+{id:'b2',t:'Boucles',k:'pred',q:"Combien de tours fait cette boucle ?",c:`let n = 0;
+for (let i = 5; i >= 0; i--) {
+  n++;
+}
+print(n);`,r:['6'],v:'6',e:"i = 5, 4, 3, 2, 1, 0 : 6 tours, car >= inclut 0."},
+{id:'b3',t:'Boucles',k:'pred',q:"Qu'affiche la console ? (sépare les valeurs par des virgules)",c:`let m = 0;
+for (let i = 0; i < 9; i = i + 3) {
+  m = m + 2;
+  print(m);
+}`,r:['2,4,6'],v:'2,4,6',e:"3 tours : i = 0, 3, 6. print() est dans le bloc, donc il affiche à chaque tour."},
+{id:'b4',t:'Boucles',k:'pred',q:"Que vaut total ?",c:`let total = 0;
+for (let i = 2; i <= 5; i++) {
+  total = total + i;
+}
+print(total);`,r:['14'],v:'14',e:"2 + 3 + 4 + 5 = 14."},
+{id:'b5',t:'Boucles',k:'qcm',q:"Laquelle de ces boucles ne s'arrête jamais ?",o:["for (let i = 10; i > 0; i++)","for (let i = 10; i > 20; i++)","for (let i = 10; i > 0; i--)","for (let i = 0; i <= 10; i++)"],e:"i part de 10 et augmente : i > 0 reste toujours vrai. La boucle avec i > 20 fait zéro tour, car son test est faux dès le départ."},
+{id:'b6',t:'Boucles',k:'qcm',q:"Quel rendu correspond à ce code ?",c:`background(220);
+for (let i = 0; i < 4; i++) {
+  square(i * 100, 300 - i * 100, 100);
+}`,o:["#r0,300,100,100 r100,200,100,100 r200,100,100,100 r300,0,100,100","#r0,0,100,100 r100,100,100,100 r200,200,100,100 r300,300,100,100","#r0,300,100,100 r100,300,100,100 r200,300,100,100 r300,300,100,100","#r0,0,100,100 r0,100,100,100 r0,200,100,100 r0,300,100,100"],e:"i = 0 : (0, 300), en bas à gauche. i = 3 : (300, 0), en haut à droite. x augmente pendant que y diminue : la diagonale monte."},
+{id:'b7',t:'Boucles',k:'qcm',q:"Combien de cercles, et dans quelle disposition ?",c:`for (let x = 0; x < 4; x++) {
+  for (let y = 0; y < 2; y++) {
+    circle(50 + x * 100, 50 + y * 100, 40);
+  }
+}`,o:["8 cercles : 2 rangées de 4","8 cercles : 4 rangées de 2","6 cercles : une rangée de 4 et une de 2","4 cercles : une seule rangée"],e:"4 × 2 = 8. x a 4 valeurs, donc 4 colonnes ; y en a 2, donc 2 rangées. L'ordre des boucles ne change pas le dessin final."},
+{id:'b8',t:'Boucles',k:'vf',q:"Une boucle for dans draw() affiche ses cercles un par un, à raison d'un par image.",a:false,e:"Tous les tours ont lieu pendant un seul passage de draw(). Les cercles apparaissent ensemble."},
+{id:'b9',t:'Boucles',k:'corr',q:"On veut voir 10 cercles concentriques, mais on ne voit qu'un seul disque. Quelle ligne corrige ?",c:`for (let d = 36; d <= 360; d = d + 36) {
+  fill(d * 0.7);
+  circle(200, 200, d);
+}`,o:["for (let d = 360; d > 0; d = d - 36) {","for (let d = 0; d <= 360; d = d + 36) {","for (let d = 36; d < 360; d = d + 36) {","for (let d = 360; d > 0; d = d + 36) {"],e:"Le dernier cercle dessiné, le plus grand, recouvre les autres. Il faut aller du plus grand au plus petit. Partir de 360 et ajouter 36 donnerait une boucle infinie."},
+{id:'b10',t:'Boucles',k:'corr',q:"Pourquoi ce code provoque-t-il une erreur ?",c:`for (let i = 0; i < 5; i++) {
+  circle(i * 80, 200, 30);
+}
+print(i);`,o:["i est locale à la boucle et n'existe plus après","print() ne peut afficher que du texte","La boucle est infinie","i vaut 0 au départ, ce qui est interdit"],e:"Une variable déclarée dans les parenthèses du for n'existe que dans la boucle."},
+{id:'b11',t:'Boucles',k:'open',q:"En quoi la répétition de draw() diffère-t-elle de celle d'une boucle for ?",m:["draw() répète dans le temps, environ 60 fois par seconde","for répète à l'intérieur d'un seul passage de draw(), sans rien afficher entre les tours","draw() sert à animer ; for sert à répéter une instruction, par exemple pour une grille","draw() continue jusqu'à stop ; for s'arrête quand son test devient faux"],e:"L'opposition clé : dans le temps, ou dans une seule image."},
+{id:'b12',t:'Boucles',k:'open',q:"Écrivez une boucle qui dessine 8 carrés de 50 px côte à côte sur le bord supérieur d'un sketch de 400 px de large.",m:["let i = 0 comme départ","Un test qui donne 8 tours : i < 8","Une mise à jour : i++","square(i * 50, 0, 50) : x change, y reste à 0"],s:`for (let i = 0; i < 8; i++) {
+  square(i * 50, 0, 50);
+}`,e:"Autre solution valable : for (let x = 0; x < 400; x = x + 50) { square(x, 0, 50); }"},
+
+{id:'a1',t:'Tableaux',k:'pred',q:"Qu'affiche la console ?",c:`let t = [8, 3, 15, 6, 1];
+print(t[1] + t[3]);`,r:['9'],v:'9',e:"L'indice 1 contient 3, l'indice 3 contient 6 : 3 + 6 = 9."},
+{id:'a2',t:'Tableaux',k:'pred',q:"Que contient le tableau à la fin ? (sépare par des virgules)",c:`let t = [10, 20, 30];
+for (let i = 0; i < t.length; i++) {
+  t[i] = t[i] - i * 5;
+}
+print(t);`,r:['10,15,20'],v:'10,15,20',e:"10 - 0, 20 - 5, 30 - 10."},
+{id:'a3',t:'Tableaux',k:'pred',q:"Qu'affiche la console ?",c:`let t = [];
+t.push(4);
+t.push(7);
+t.push(9);
+print(t.length + t[0]);`,r:['7'],v:'7',e:"La longueur vaut 3 et le premier élément 4 : 3 + 4 = 7."},
+{id:'a4',t:'Tableaux',k:'qcm',q:"let notes = [12, 9, 15, 17]; Comment lire le dernier élément ?",o:["notes[notes.length - 1]","notes[notes.length]","notes[4]","notes.length"],e:"4 éléments : les indices vont de 0 à 3. notes[4] n'existe pas."},
+{id:'a5',t:'Tableaux',k:'corr',q:"Il manque toujours le premier cercle. Quelle ligne corrige ?",c:`let d = [60, 20, 90, 40];
+for (let i = 1; i < d.length; i++) {
+  circle(40 + i * 80, 200, d[i]);
+}`,o:["for (let i = 0; i < d.length; i++) {","for (let i = 0; i <= d.length; i++) {","for (let i = 1; i <= d.length; i++) {","for (let i = 0; i < d.length - 1; i++) {"],e:"Le premier indice est 0. Avec <=, on lirait d[4], qui n'existe pas. Avec length - 1, on oublierait le dernier."},
+{id:'a6',t:'Tableaux',k:'vf',q:"tableau.length s'écrit sans parenthèses, alors que tableau.push(5) en demande.",a:true,e:"length est une propriété, push() est une méthode."},
+{id:'a7',t:'Tableaux',k:'open',q:"Expliquez la différence entre l'indice et la valeur d'un élément de tableau, avec un exemple.",m:["L'indice est la place de l'élément, comptée à partir de 0","La valeur est le contenu de la case","Un exemple correct, comme t = [60, 20, 90] : t[2] vaut 90","On écrit nom[indice]"],e:"Le piège à signaler : t[2] désigne le troisième élément."},
+
+{id:'e1',t:'Interactions',k:'qcm',q:"On garde le bouton de la souris enfoncé pendant 3 secondes. Combien de fois le bloc mousePressed() s'exécute-t-il ?",o:["Une fois","3 fois","Environ 180 fois","Aucune fois avant le relâchement"],e:"mousePressed() s'exécute une fois par clic. C'est la variable mouseIsPressed qui reste vraie pendant tout l'appui."},
+{id:'e2',t:'Interactions',k:'corr',q:"Appuyer sur la touche f doit passer en plein écran, mais une erreur apparaît. Quel test corrige ?",c:`function keyPressed() {
+  if (key === f) {
+    fullscreen(true);
+  }
+}`,o:["if (key === \"f\") {","if (key = \"f\") {","if (keyPressed === \"f\") {","if (mouseIsPressed === \"f\") {"],e:"key contient du texte : il faut des guillemets. Sans eux, p5 cherche une variable nommée f. Avec un seul =, le test serait toujours vrai."},
+{id:'e3',t:'Interactions',k:'vf',q:"fullscreen(true) écrit dans setup() met le sketch en plein écran dès le lancement.",a:false,e:"Le navigateur exige une action de l'utilisateur. On l'écrit dans mousePressed() ou keyPressed()."},
+{id:'e4',t:'Interactions',k:'qcm',q:"Quelle fonction faut-il appeler dans windowResized() pour que le sketch occupe toute la fenêtre ?",o:["resizeCanvas(windowWidth, windowHeight);","createCanvas(width, height);","resizeCanvas(width, height);","fullscreen(windowWidth, windowHeight);"],e:"width et height contiennent la taille actuelle du sketch : elle ne changerait pas. windowWidth et windowHeight donnent celle de la fenêtre."},
+{id:'e5',t:'Interactions',k:'open',q:"Écrivez le code qui dessine un cercle de 30 px sous la souris, seulement quand le bouton est enfoncé, comme un pinceau.",m:["background() placé dans setup() pour garder les traces","Un test if (mouseIsPressed) dans draw()","circle(mouseX, mouseY, 30) dans le bloc du if"],s:`function setup() {
+  createCanvas(400, 400);
+  background(220);
+}
+
+function draw() {
+  if (mouseIsPressed) {
+    circle(mouseX, mouseY, 30);
+  }
+}`,e:"Avec background() dans draw(), chaque cercle serait effacé à l'image suivante."},
+
+{id:'h1',t:'Hasard',k:'qcm',q:"Quelle expression tire au hasard un entier de 1 à 10, les deux compris ?",o:["int(random(1, 11))","int(random(1, 10))","int(random(10))","random(1, 10)"],e:"max n'est jamais atteint et int() supprime les décimales : il faut aller jusqu'à 11."},
+{id:'h2',t:'Hasard',k:'qcm',q:"Dans une grille de 200 carrés, chacun est noir si random() < 0.1. Combien de carrés noirs ?",o:["Environ 20, le nombre change à chaque exécution","Exactement 20, à chaque exécution","Environ 10, le nombre change à chaque exécution","Environ 180, le nombre change à chaque exécution"],e:"1 chance sur 10 par carré : 200 × 0,1 = 20 en moyenne. Les tirages sont indépendants."},
+{id:'h3',t:'Hasard',k:'corr',q:"Le cercle devrait glisser doucement, mais il reste immobile. Que manque-t-il ?",c:`let t = 0;
+
+function draw() {
+  background(220);
+  circle(noise(t) * width, 200, 30);
+}`,o:["t = t + 0.01; à la fin de draw()","let t = 0; au début de draw()","random(t) à la place de noise(t)","background(220) dans setup()"],e:"Avec un t fixe, noise(t) renvoie toujours la même valeur. Il faut faire avancer t. random() donnerait des sauts, pas un glissement."},
+{id:'h4',t:'Hasard',k:'vf',q:"random(5) peut donner exactement 5.",a:false,e:"La limite haute est exclue : de 0 inclus à 5 exclu."},
+{id:'h5',t:'Hasard',k:'open',q:"Comparez random() et noise(). Donnez un usage adapté à chacun.",m:["random() : des valeurs successives sans lien entre elles","noise() : des valeurs qui changent progressivement, proches de la précédente","noise() renvoie toujours entre 0 et 1 ; on la multiplie pour agrandir","noise() a besoin d'un paramètre qui avance","Usages : dispersion ou dé pour random(), mouvement organique pour noise()"],e:"Le mot clé est la continuité : noise() lisse, random() saute."},
+
+{id:'x1',t:'Matière B',k:'pred',p:1,q:"Que vaut m ?",c:`let m = map(25, 0, 100, 200, 400);
+print(m);`,r:['250'],v:'250',e:"25 est au quart de 0 à 100. Le quart de 200 à 400 est 200 + 50 = 250. N'oublie pas d'ajouter min2."},
+{id:'x2',t:'Matière B',k:'qcm',p:1,q:"Un logo doit être imprimé sur une carte de visite et sur une bâche de 5 m sans perte de qualité. Quel format choisir ?",o:["svg","jpg","png","gif"],e:"Le svg est vectoriel : il décrit les formes par des formules et s'agrandit sans pixélisation. Les trois autres sont bitmap."},
+{id:'x3',t:'Matière B',k:'qcm',p:1,q:"Combien de couleurs une image codée en 4 bits par pixel peut-elle contenir ?",o:["16","4","8","256"],e:"2 puissance 4 = 16. Chaque bit ajouté double le nombre de combinaisons."},
+{id:'x4',t:'Matière B',k:'qcm',p:1,q:"Pourquoi charger une image dans preload() ?",o:["Pour garantir qu'elle est disponible avant setup()","Pour réduire son poids avant l'affichage","Pour pouvoir la recharger à chaque image","Pour la convertir en image vectorielle"],e:"preload() s'exécute avant setup(). Le programme ne démarre qu'une fois les fichiers chargés."},
+{id:'x5',t:'Matière B',k:'pred',p:1,q:"Qu'affiche la console ?",c:`function calcul(a, b) {
+  print(a * 10 + b);
+}
+calcul(3, 5);`,r:['35'],v:'35',e:"a reçoit 3 et b reçoit 5, dans l'ordre : 3 × 10 + 5 = 35."},
+{id:'x6',t:'Matière B',k:'vf',p:1,q:"Une fonction personnalisée s'exécute automatiquement dès qu'elle est définie.",a:false,e:"Il faut l'appeler : son nom suivi de parenthèses."},
+{id:'x7',t:'Matière B',k:'open',p:1,q:"Comparez image bitmap et image vectorielle : composition, agrandissement, usages et formats.",m:["Bitmap : une grille de pixels ; vectorielle : des formules mathématiques","Agrandissement : pixélisation pour l'une, aucune perte pour l'autre","Bitmap pour les photos ; vectoriel pour logos et illustrations","Formats : jpg, png, gif d'un côté ; svg, ai, eps de l'autre"],e:"Structure ta réponse critère par critère plutôt qu'image par image."}
+];
+
+const $=i=>document.getElementById(i),app=$('app'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+Q.forEach(q=>{for(const f of ['q','e'])q[f]=q[f].replace(/ ([?:;!])/g,'\u00a0$1')});
+const KN={qcm:'QCM',vf:'Vrai ou faux',pred:'Prédire le résultat',corr:'Corriger le code',open:'Question ouverte'};
+const KEY='quiz-p5-v1',byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+let S={mode:'train',t:'',k:'',res:{},ord:[],pos:0,cur:null,exam:null,txt:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+S.ord=(S.ord||[]).filter(i=>byId[i]);if(S.exam&&S.exam.ids.some(i=>!byId[i]))S.exam=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const opts=q=>q.k==='vf'?['Vrai','Faux']:q.o, good=q=>q.k==='vf'?(q.a?0:1):0;
+const order=q=>q.k==='vf'?[0,1]:mix(q.o.map((_,i)=>i));
+const norm=s=>s.toLowerCase().replace(/[\s"'\[\]«».]/g,'').replace(/[;\/]/g,',');
+// Les nombres peuvent être tapés avec des espaces ou des points de milliers
+const right=(q,s)=>q.r.some(r=>norm(r)===norm(s));
+const pic=d=>`<svg viewBox="0 0 400 400" role="img" aria-label="Rendu proposé"><rect width="400" height="400" fill="#dcdcdc"/>${d.slice(1).split(' ').map(p=>{const n=p.slice(1).split(',');return p[0]==='c'?`<circle cx="${n[0]}" cy="${n[1]}" r="${n[2]}" fill="#fff" stroke="#000" stroke-width="3"/>`:`<rect x="${n[0]}" y="${n[1]}" width="${n[2]}" height="${n[3]}" fill="#fff" stroke="#000" stroke-width="3"/>`}).join('')}</svg>`;
+const codey=s=>/[();=\[\]]/.test(s)&&!/ [a-zà-ÿ]+ [a-zà-ÿ]+ [a-zà-ÿ]+/i.test(s.replace(/\/\/.*/,''));
+const choices=(q,ord,sel,show,pre='o')=>`<div class="o${q.o&&q.o[0][0]==='#'?' pic':''}">${ord.map((x,i)=>{const s=opts(q)[x],g=x===good(q),c=show?(g?'ok':x===sel?'no':''):(x===sel?'sel':'');return `<button id="${pre}${i}" data-x="${x}" class="${c}" ${show?'disabled':''} aria-pressed="${x===sel}"><b>${'ABCD'[i]}</b><span class="${codey(s)?'mono':''}">${s[0]==='#'?pic(s):esc(s)}</span>${show&&g?'<i>Juste</i>':show&&x===sel?'<i>Ta réponse</i>':''}</button>`}).join('')}</div>`;
+const code=q=>q.c?`<pre>${esc(q.c)}</pre>`:'';
+const tag=q=>`${esc(q.t)} · ${KN[q.k]}${q.p?' · priorité B':''}`;
+
+const pool=()=>Q.filter(q=>S.mode==='err'?S.res[q.id]===0:(!S.t||q.t===S.t)&&(!S.k||q.k===S.k));
+function start(){S.ord=mix(pool().map(q=>q.id));S.pos=0;S.cur=null;save();draw()}
+function mark(q,ok){S.res[q.id]=ok?1:0;S.cur.ok=ok}
+function train(){
+  const themes=[...new Set(Q.map(q=>q.t))];
+  const filt=S.mode==='train'?`<div class="f"><label>Thème<select id="ft"><option value="">Tous les thèmes</option>${themes.map(t=>`<option ${t===S.t?'selected':''}>${t}</option>`).join('')}</select></label><label>Type<select id="fk"><option value="">Tous les types</option>${Object.entries(KN).map(([k,n])=>`<option value="${k}" ${k===S.k?'selected':''}>${n}</option>`).join('')}</select></label></div>`:'';
+  if(!S.ord.length||S.pos>=S.ord.length){
+    const done=S.ord.length>0;
+    app.innerHTML=filt+`<h2>${done?'Série terminée':S.mode==='err'?'Aucune erreur à revoir':'Aucune question pour ce choix'}</h2><p>${done?`${S.ord.filter(i=>S.res[i]===1).length} justes sur ${S.ord.length}.`:S.mode==='err'?"Les questions ratées à l'entraînement ou à l'examen blanc arrivent ici.":'Change le thème ou le type.'}</p><div class="act"><button class="go" id="re">${S.mode==='err'?'Recharger mes erreurs':'Nouvelle série'}</button></div>`;
+    $('re').onclick=start;bindF();return}
+  const q=byId[S.ord[S.pos]];
+  if(!S.cur||S.cur.id!==q.id)S.cur={id:q.id,ord:q.o||q.k==='vf'?order(q):[],sel:null,done:false,ok:null,chk:[]};
+  const c=S.cur;let r='';
+  if(q.o||q.k==='vf')r=choices(q,c.ord,c.sel,c.done);
+  else if(q.k==='pred')r=`<form id="pf" class="o"><label for="pa">Ta réponse</label><input type="text" id="pa" autocomplete="off" autocapitalize="off" value="${esc(S.txt[q.id]||'')}" ${c.done?'disabled':''}>${c.done?'':'<button class="go" style="justify-self:start">Vérifier</button>'}</form>`;
+  else r=`<div class="o"><label for="oa">Ta réponse (gardée dans ce navigateur)</label><textarea id="oa">${esc(S.txt[q.id]||'')}</textarea>${c.done?'':'<button class="go" id="see" style="justify-self:start">Voir le corrigé</button>'}</div>`;
+  let fb='';
+  if(c.done&&q.k==='open')fb=`<div class="fb"><p><strong>Coche ce que ta réponse contient :</strong></p>${q.m.map((m,i)=>`<label for="k${i}"><input type="checkbox" id="k${i}" ${c.chk.includes(i)?'checked':''}><span>${esc(m)}</span></label>`).join('')}${q.s?`<p>Solution possible :</p><pre>${esc(q.s)}</pre>`:''}<p>${esc(q.e)}</p><p id="sc"></p></div>`;
+  else if(c.done)fb=`<div class="fb" role="status"><p><strong class="${c.ok?'ok':'no'}">${c.ok?'Juste.':'Raté.'}</strong> ${q.k==='pred'&&!c.ok?`Réponse : <b>${esc(q.r[0])}</b>.`:''}</p><p>${esc(q.e)}</p></div>`;
+  app.innerHTML=filt+`<div class="top"><span>${tag(q)}</span><span>Question ${S.pos+1} sur ${S.ord.length}</span></div><div class="q"><h2>${esc(q.q)}</h2><div class="g ${q.c?'two':''}">${code(q)}${r}</div>${fb}<div class="act">${S.pos?'<button id="prev">Précédente</button>':''}<button id="next" class="${c.done?'go':''}">${c.done?'Suivante':'Passer'}</button></div></div>`;
+  bindF();
+  app.querySelectorAll('.o [data-x]').forEach(b=>b.onclick=()=>{c.sel=+b.dataset.x;c.done=true;mark(q,c.sel===good(q));save();draw();$('next').focus({preventScroll:true})});
+  if($('pf'))$('pf').onsubmit=e=>{e.preventDefault();const v=$('pa').value;if(!v.trim())return;S.txt[q.id]=v;c.done=true;mark(q,right(q,v));save();draw();$('next').focus({preventScroll:true})};
+  const ta=$('oa')||$('pa');if(ta)ta.oninput=()=>{S.txt[q.id]=ta.value;save()};
+  if($('see'))$('see').onclick=()=>{c.done=true;mark(q,false);save();draw()};
+  if(c.done&&q.k==='open'){
+    const sc=()=>{const n=c.chk.length,ok=n>=Math.ceil(q.m.length*.6);mark(q,ok);$('sc').innerHTML=`<strong>${n} sur ${q.m.length}.</strong> ${ok?'Réponse solide.':'À retravailler : la question reste dans tes erreurs.'}`;save()};
+    q.m.forEach((_,i)=>$('k'+i).onchange=e=>{c.chk=e.target.checked?[...c.chk,i]:c.chk.filter(x=>x!==i);sc()});sc()}
+  $('next').onclick=()=>{S.pos++;S.cur=null;S.ord.slice(S.pos,S.pos+1).forEach(i=>{if(byId[i].k==='pred')delete S.txt[i]});save();draw();scrollTo(0,0)};
+  if($('prev'))$('prev').onclick=()=>{S.pos--;S.cur=null;save();draw()};
+}
+function bindF(){if($('ft')){$('ft').onchange=e=>{S.t=e.target.value;start()};$('fk').onchange=e=>{S.k=e.target.value;start()}}}
+
+let tick=0;
+const left=()=>Math.max(0,Math.round((S.exam.end-Date.now())/1000)),mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function finish(){const x=S.exam;x.done=true;x.ids.forEach(i=>{S.res[i]=x.ans[i]===good(byId[i])?1:0});save();draw();scrollTo(0,0)}
+function exam(){
+  const x=S.exam;
+  if(!x){
+    app.innerHTML=`<h2>Examen blanc</h2><p style="max-width:60ch">20 questions à choix unique tirées au hasard dans la matière de cette année, en 60 minutes, comme le test blanc du cours. Les corrections apparaissent à la fin. Une question laissée vide compte comme fausse.</p><div class="act"><button class="go" id="ex">Commencer</button></div>`;
+    $('ex').onclick=()=>{const ids=mix(Q.filter(q=>q.o&&!q.p).map(q=>q.id)).slice(0,20);S.exam={ids,ord:Object.fromEntries(ids.map(i=>[i,order(byId[i])])),ans:{},pos:0,end:Date.now()+36e5,done:false};save();draw()};return}
+  if(!x.done&&left()<=0)return finish();
+  if(x.done){
+    const n=x.ids.filter(i=>x.ans[i]===good(byId[i])).length;
+    app.innerHTML=`<p class="big">${n} / 20</p><p>${n>=16?'Solide. Revois seulement les questions ratées.':n>=10?'La moyenne y est. Reprends les thèmes des questions ratées.':'Reprends les 14 pièges de la synthèse, puis recommence.'}</p><div class="act" style="margin-bottom:24px"><button class="go" id="nx">Nouvel examen blanc</button></div>${x.ids.map((i,k)=>{const q=byId[i],u=x.ans[i];return `<section class="rev q"><div class="top"><span>${k+1}. ${tag(q)}</span><span>${u===undefined?'Sans réponse':u===good(q)?'Juste':'Raté'}</span></div><h2>${esc(q.q)}</h2><div class="g ${q.c?'two':''}">${code(q)}${choices(q,x.ord[i],u,true,'r'+k+'-')}</div><div class="fb"><p>${esc(q.e)}</p></div></section>`}).join('')}`;
+    $('nx').onclick=()=>{S.exam=null;save();draw();scrollTo(0,0)};return}
+  const q=byId[x.ids[x.pos]],n=Object.keys(x.ans).length;
+  app.innerHTML=`<div class="top"><span>Question ${x.pos+1} sur 20 · ${n} répondues</span><span>Temps restant : <b id="tm">${mmss(left())}</b></span></div><div class="q"><h2>${esc(q.q)}</h2><div class="g ${q.c?'two':''}">${code(q)}${choices(q,x.ord[q.id],x.ans[q.id],false)}</div><div class="act"><button id="prev" ${x.pos?'':'disabled'}>Précédente</button>${x.pos<19?'<button class="go" id="next">Suivante</button>':''}<button id="end">${x.fin?'Confirmer la remise':'Remettre ma copie'}</button></div>${x.fin?`<p>${20-n} question(s) sans réponse. Appuie encore pour remettre.</p>`:''}</div>`;
+  app.querySelectorAll('.o [data-x]').forEach(b=>b.onclick=()=>{x.ans[q.id]=+b.dataset.x;x.fin=false;save();draw()});
+  const mv=d=>()=>{x.pos+=d;x.fin=false;save();draw();scrollTo(0,0)};
+  $('prev').onclick=mv(-1);if($('next'))$('next').onclick=mv(1);
+  $('end').onclick=()=>{if(n<20&&!x.fin){x.fin=true;draw()}else finish()};
+  tick=setInterval(()=>{if(left()<=0)return finish();if($('tm'))$('tm').textContent=mmss(left())},1000);
+}
+let wipe=false;
+function stat(){
+  const n=Object.keys(S.res).filter(i=>byId[i]).length,ok=Q.filter(q=>S.res[q.id]===1).length;
+  app.innerHTML=`<h2>Questions réussies par thème</h2><p>${n?`${ok} réussies à la dernière tentative, sur ${n} essayées et ${Q.length} au total.`:`Aucune question essayée. Le quiz en compte ${Q.length}.`}</p>${[...new Set(Q.map(q=>q.t))].map(t=>{const a=Q.filter(q=>q.t===t),g=a.filter(q=>S.res[q.id]===1).length;return `<div class="bar"><span>${t}</span><div><i style="width:${g/a.length*100}%;${g?'':'box-shadow:none'}"></i></div><span>${g} / ${a.length}</span></div>`}).join('')}<p style="color:var(--mut);font-size:14px">Les résultats restent dans ce navigateur, sur cet appareil.</p><div class="act"><button id="wp">${wipe?'Confirmer : tout effacer':'Effacer mes résultats'}</button></div>`;
+  $('wp').onclick=()=>{if(wipe){S.res={};S.txt={};S.exam=null;S.ord=[];S.pos=0;S.cur=null;wipe=false;save()}else wipe=true;draw()};
+}
+function draw(){
+  clearInterval(tick);
+  ['train','err','exam','stat'].forEach(m=>$('m-'+m).setAttribute('aria-pressed',S.mode===m));
+  if(S.mode==='exam')exam();else if(S.mode==='stat')stat();else train();
+}
+['train','err','exam','stat'].forEach(m=>$('m-'+m).onclick=()=>{wipe=false;if(m===S.mode&&m!=='train')return;S.mode=m;if(m==='train'||m==='err')start();else{save();draw()}});
+if((S.mode==='train'||S.mode==='err')&&!S.ord.length)start();else draw();
+}
+</script></body></html>

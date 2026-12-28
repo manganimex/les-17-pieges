@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Répare le sketch</title>
+<meta name="claude:search" content="Jeu de révision en français sur la programmation p5.js. On répare six dessins en panne en répondant à des questions : lire du code, trouver le bug, remettre des lignes dans l'ordre, viser des coordonnées. Cinq niveaux et un boss en forme d'examen blanc de 20 questions. Look de plan bleu avec des dessins colorés qui s'animent.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=JetBrains+Mono&display=swap"><style>
+:root{color-scheme:light;--bl:#1b3fae;--bd:#0f2a80;--y:#ffd21f;--ink:#111a3a;--pk:#c9104f;--ok:#0b6b43}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bl);color:#fff;font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:2px solid currentColor;background:none;border-radius:8px;padding:8px 16px;font-weight:500}
+button:disabled{cursor:default}:focus-visible{outline:3px solid var(--y);outline-offset:2px}.card :focus-visible{outline-color:var(--pk)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main,nav{max-width:1120px;margin:auto;padding-inline:20px}nav{display:flex;gap:8px;padding-block:14px}nav button{border-color:transparent}nav button[aria-pressed=true]{background:var(--bd)}
+main{padding-bottom:56px}.hero{padding:14px 0 24px}.hero p{max-width:56ch;margin-top:10px;font-size:18px}
+canvas{display:block;width:100%;aspect-ratio:1;border-radius:8px;background:var(--bd)}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:24px}.lv button{border:0;padding:0;text-align:left;display:grid;align-content:start;gap:2px;font-weight:400}
+.lv strong{font-size:19px;margin-top:8px;line-height:1.2}.lv small{font-size:14px;color:var(--y)}.lv button:hover canvas{outline:3px solid var(--y)}
+.play{display:grid;gap:20px}aside{max-width:300px;width:100%;margin:auto}
+@media(max-width:699px){.lv{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}aside{max-width:190px}}
+@media(min-width:700px){.play{grid-template-columns:minmax(0,2fr) minmax(0,3.4fr);align-items:start}aside{max-width:none;position:sticky;top:16px;margin:0}}
+.hud{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px}.hud b{color:var(--y)}.hud.ink{margin:0 0 14px}.hud.ink b{color:var(--ink)}
+.card{background:#fff;color:var(--ink);border-radius:12px;padding:clamp(16px,3vw,28px)}.solo{max-width:760px;margin:auto}.cor{margin-top:16px}.on{margin-top:32px}
+.card h2{font-size:21px;line-height:1.3;font-weight:500;margin:2px 0 14px}.card h2.xl{font-size:34px;font-weight:700}.card p+p{margin-top:8px}.tag{font-size:14px;color:#4b5578}
+pre,.m,.lines span{font-family:"JetBrains Mono",monospace;font-size:15px}pre{margin:0 0 14px;background:#fff6c2;padding:14px;border-radius:8px;overflow-x:auto;line-height:1.5}
+.o{display:grid;gap:8px}.o.pic,.o.two{grid-template-columns:repeat(2,minmax(0,1fr))}.o button{text-align:left;border-color:#c3cae0;font-weight:400;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px}.o button:hover:enabled,.lines button:hover:enabled{border-color:var(--ink)}
+.o.pic{max-width:420px}.o.pic button{padding:8px}.o svg{width:100%;display:block}.o em{font-style:normal;font-weight:700}.sel{background:#e6ebff;border-color:var(--bl)!important}
+.ok{border-color:var(--ok)!important;background:#e5f6ed}.no{border-color:var(--pk)!important;background:#fde8ef}.ok em,.okT{color:var(--ok)}.no em,.noT{color:var(--pk)}
+.lines{display:grid;gap:4px;background:#fff6c2;padding:10px;border-radius:8px}.lines button{border-color:transparent;text-align:left;display:flex;gap:10px;font-weight:400;padding:8px}.lines span{white-space:pre-wrap;overflow-wrap:anywhere}.lines i{font-style:normal;color:#6b6320;width:1.2em;flex:none}
+.ord{display:grid;gap:12px}.pool{background:none;padding:0;gap:8px}.pool button{border-color:#c3cae0}.ord .go{justify-self:start}
+.aim{max-width:400px}#aim{width:100%;display:block;cursor:crosshair;border-radius:4px;touch-action:manipulation}#aim text{font:16px Rubik,sans-serif;fill:#444}#aim .z{fill:#0b6b4333;stroke:#0b6b43;stroke-width:3}
+.fb{margin-top:16px;background:#eef1fb;border-radius:8px;padding:14px 16px;outline:0}.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.go{background:var(--ink);color:#fff;border-color:var(--ink)}.go:disabled,#pv:disabled{opacity:.4}
+.mut{max-width:64ch;font-size:15px}.d{color:#4b5578}.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4em;gap:12px;align-items:center;padding:7px 0}.bar div{background:#e3e7f5;height:16px;border-radius:3px}.bar i{display:block;height:100%;background:var(--bl);border-radius:3px}.bar span:last-child{text-align:right}
+</style></head><body><div style="background:#1b2350;font:16px/1.3 system-ui,sans-serif"><a href="./" style="display:inline-block;color:#fff;padding:12px max(16px,4vw);text-decoration:none">← Tous les cours</a></div>
+<nav><button id="n-home">Niveaux</button><button id="n-stats">Mes résultats</button></nav><main id="app"></main>
+<script>
+{
+// Générateurs de questions. Chaque fonction renvoie une question neuve, avec d'autres valeurs.
+// k : qcm (o = choix, a = indice juste), vise (zone juste [x0,y0,x1,y1]), bug (l = lignes, a = ligne fautive), ordre (l = lignes dans le bon ordre)
+// n : notion travaillée ; run : façon de vérifier la réponse en exécutant le code (tests)
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[ri(0,a.length-1)];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const qcm=(n,q,c,ok,no,e,x)=>{ok=String(ok);const s=new Set([ok]);for(const v of no)if(s.size<4)s.add(String(v));
+  if(/^-?\d+$/.test(ok))for(let d=1;s.size<4;d++){s.add(String(+ok+d));if(s.size<4&&+ok-d>=0)s.add(String(+ok-d))}
+  const o=mix([...s]);return{k:'qcm',n,q,c,o,a:o.indexOf(ok),e,...x}};
+const vf=(n,q,v,e)=>({k:'qcm',vf:1,n,q,o:['Vrai','Faux'],a:v?0:1,e});
+const vise=(n,q,c,zone,e,x)=>({k:'vise',n,q,c,zone,e,...x});
+const bug=(n,q,l,a,e)=>({k:'bug',n,q,l,a,e});
+const ordre=(n,q,l,e)=>({k:'ordre',n,q,l,m:mix(l.map((_,i)=>i)),e});
+const near=(x,y)=>[x-28,y-28,x+28,y+28],P=()=>50*ri(1,7);
+const COL=[['rouge','255, 0, 0'],['vert','0, 255, 0'],['bleu','0, 0, 255'],['jaune','255, 255, 0'],['magenta','255, 0, 255'],['cyan','0, 255, 255']];
+const HOW={rouge:'rouge seul',vert:'vert seul',bleu:'bleu seul',jaune:'rouge + vert',magenta:'rouge + bleu',cyan:'vert + bleu'};
+
+const L1=[
+()=>{let x=P(),y=P();while(y===x)y=P();return vise('Coordonnées',`Clique sur le point (${x}, ${y}).`,'',near(x,y),`x = ${x} se compte depuis la gauche, y = ${y} depuis le haut. L'axe y descend.`)},
+()=>{const c=pick([80,100,120]),x=50*ri(1,4),y=50*ri(1,4);return vise("Point d'ancrage",'Clique au centre de ce carré.',`square(${x}, ${y}, ${c});`,[x+c/2-24,y+c/2-24,x+c/2+24,y+c/2+24],`(${x}, ${y}) est le coin supérieur gauche. Le centre est à une moitié de côté plus loin : (${x+c/2}, ${y+c/2}).`)},
+()=>{const p=pick([150,200,250]),d=pick([80,100,120]),h=d/2,C=`c${p},${p},${d}`,S=`s${p},${p},${d}`,Z=`s${p-h},${p-h},${d}`,f=pick([0,1]),good=f?C+' '+S:S+' '+C;
+ return qcm("Point d'ancrage",'Quel dessin correspond à ce code ?',f?`circle(${p}, ${p}, ${d});\nsquare(${p}, ${p}, ${d});`:`square(${p}, ${p}, ${d});\ncircle(${p}, ${p}, ${d});`,good,[f?S+' '+C:C+' '+S,Z+' '+C,C+` s${p-d},${p-d},${d}`],`Le cercle est centré sur le point, le carré y met son coin. ${f?'Le carré':'Le cercle'} est dessiné en dernier : il passe devant.`,{pic:1,run:'pic'})},
+()=>{const r=5*ri(4,12);let x=P(),y=P();while(y===x)y=P();return qcm('Diamètre ou rayon',`Quelle instruction dessine un cercle de ${r} px de rayon, centré en (${x}, ${y}) ?`,'',`circle(${x}, ${y}, ${2*r});`,[`circle(${x}, ${y}, ${r});`,`circle(${y}, ${x}, ${2*r});`,`circle(${x-r}, ${y-r}, ${2*r});`],`Le 3e paramètre est le diamètre : 2 × ${r} = ${2*r}. x et y donnent le centre.`)},
+()=>{const [n,c]=pick(COL);return qcm('Couleurs RVB','De quelle couleur est ce cercle ?',`fill(${c});\ncircle(200, 200, 100);`,n,mix(COL.map(x=>x[0]).filter(x=>x!==n)),`Les trois nombres sont rouge, vert, bleu. Ici : ${HOW[n]}.`)},
+()=>{const T={'255, 0':'Blanc invisible','0, 255':'Noir opaque','255, 127':'Blanc à moitié transparent','0, 127':'Noir à moitié transparent'},k=pick(Object.keys(T));return qcm('Opacité','Quel est le remplissage ?',`fill(${k});`,T[k],Object.values(T),'Deux nombres : un gris (0 noir, 255 blanc), puis une opacité (0 invisible, 255 opaque).')},
+()=>{const [a,b,c]=mix(COL);const m=pick([1,0]);return qcm('Réglages persistants',`De quelle couleur est le ${m?'3e':'2e'} cercle ?`,m?`fill(${a[1]});\ncircle(80, 200, 60);\nfill(${b[1]});\ncircle(200, 200, 60);\ncircle(320, 200, 60);`:`fill(${b[1]});\ncircle(80, 200, 60);\ncircle(200, 200, 60);\nfill(${a[1]});\ncircle(320, 200, 60);`,b[0],[a[0],c[0],'blanc'],"fill() reste actif jusqu'au fill() suivant, et n'agit que sur les formes dessinées après lui.")},
+()=>{const c=pick([40,60,80,120,160]),v=200-c/2;return qcm("Point d'ancrage",`Quelle instruction centre un carré de ${c} px dans un sketch de 400 × 400 ?`,'',`square(${v}, ${v}, ${c});`,[`square(200, 200, ${c});`,`square(${200+c/2}, ${200+c/2}, ${c});`,`square(${200-c}, ${200-c}, ${c});`],`Le coin doit reculer de la moitié du côté : 200 - ${c/2} = ${v}.`)},
+()=>{const H={0:'rouge',60:'jaune',120:'vert',180:'cyan',240:'bleu',300:'magenta'},h=pick(Object.keys(H));return qcm('Mode HSB','Quelle couleur obtient-on ?',`colorMode(HSB);\nfill(${h}, 100, 100);`,H[h],mix(Object.values(H)),`Sur la roue, de 60 en 60 : rouge, jaune, vert, cyan, bleu, magenta. La teinte ${h} est ${H[h]}.`)},
+()=>vf(...pick([['Coordonnées','Dans un sketch de 400 × 400, (400, 0) est le coin supérieur droit.',true,'x = 400 est à droite, y = 0 est en haut.'],['Coordonnées','Quand y augmente, la forme monte.',false,"L'axe y descend : une plus grande valeur de y place la forme plus bas."],['Contour','fill() change la couleur dessinée par line().',false,"Une ligne n'a qu'un contour : c'est stroke() qui la colore."],['Contour','Avec noFill() et noStroke(), une forme est invisible.',true,"Il ne reste ni remplissage ni contour."],['Mode HSB','En HSB, une luminosité de 0 donne du noir.',true,"Sans lumière, la teinte ne se voit plus."],['Couleurs RVB',"À l'écran, rouge, vert et bleu au maximum donnent du noir.",false,"C'est la synthèse additive : tout au maximum donne du blanc."]])),
+()=>{const [a,b]=mix(COL),d=pick([200,240,280]);return ordre('Ordre de dessin',`Remets les lignes dans l'ordre : le fond d'abord, puis un grand cercle ${a[0]}, puis un petit carré ${b[0]} devant.`,['background(220);',`fill(${a[1]});`,`circle(200, 200, ${d});`,`fill(${b[1]});`,'square(180, 180, 40);'],"Chaque fill() vient avant sa forme. Le dernier dessiné passe devant.")},
+()=>{const x=P();return pick([
+ ()=>bug('Syntaxe',"Ce sketch s'arrête sur une erreur. Touche la ligne fautive.",['function setup() {','  CreateCanvas(400, 400);','}','function draw() {','  background(220);',`  circle(${x}, 200, 50);`,'}'],1,'La casse compte : createCanvas() commence par une minuscule.'),
+ ()=>bug('Ordre de dessin',"Le cercle n'apparaît jamais. Touche la ligne mal placée.",['function draw() {','  fill(255, 0, 0);',`  circle(${x}, 200, 50);`,'  background(220);','}'],3,'background() repeint tout le sketch : il doit venir en premier dans draw().'),
+ ()=>bug('Opacité','On veut un cercle rouge, mais il est invisible. Touche la ligne fautive.',['background(220);','noStroke();','fill(255, 0);',`circle(${x}, 200, 80);`],2,'Deux nombres : blanc et opacité 0. Le rouge demande trois nombres : fill(255, 0, 0).')])()}
+];
+const L2=[
+()=>{const a=ri(2,9),p=ri(2,6),m=ri(2,3);return qcm('Copie de valeur','Que vaut b à la fin ?',`let a = ${a};\nlet b = a + ${p};\na = a * ${m};\nb++;\nprint(b);`,a+p+1,[a*m+p+1,a+p,a*m+p],`b reçoit ${a+p}, puis augmente de 1. Changer a ensuite ne touche plus b.`,{run:'last'})},
+()=>{const a=ri(2,6),m=ri(2,4),p=ri(3,9);return qcm('Affectation','Que vaut x à la fin ?',`let x = ${a};\nx = x * ${m};\nx = x + ${p};\nx--;\nprint(x);`,a*m+p-1,[a*m+p,a*(m+p)-1,a*m+p+1],`${a}, puis ${a*m}, puis ${a*m+p}, puis ${a*m+p-1}. On calcule la droite, on range à gauche.`,{run:'last'})},
+()=>{const a=ri(2,9),b=ri(2,5),c=ri(2,6);return qcm('Priorité des calculs',"Qu'affiche la console ?",`print(${a} + ${b} * ${c});`,a+b*c,[(a+b)*c,a+b+c,a*b+c],`La multiplication passe avant : ${b} × ${c} = ${b*c}, puis ${a} + ${b*c}.`,{run:'last'})},
+()=>{const s=10*ri(1,9),v=ri(2,6),f=ri(3,5),g=pick([1,0]);return qcm('Portée des variables',`Quelle est la dernière valeur affichée après ${f} passages de draw() ?`,g?`let x = ${s};\n\nfunction draw() {\n  x = x + ${v};\n  print(x);\n}`:`function draw() {\n  let x = ${s};\n  x = x + ${v};\n  print(x);\n}`,g?s+f*v:s+v,[g?s+v:s+f*v,s,s+(f-1)*v],g?`x est globale : elle garde sa valeur. ${s} + ${f} × ${v} = ${s+f*v}.`:`let est dans draw() : x repart de ${s} à chaque passage, donc on affiche toujours ${s+v}.`,{frames:f,run:'frames'})},
+()=>{const w=pick(['vitesse','taille','score','rayon']);return qcm('Noms de variables','Quel nom de variable est refusé ?','',pick([ri(2,9)+w,'mon-'+w,'mon '+w]),mix([w+ri(2,9),'_'+w,'max'+w[0].toUpperCase()+w.slice(1),'$'+w]),'Un nom ne commence pas par un chiffre et ne contient ni tiret ni espace. Un chiffre plus loin, _ et $ sont permis.')},
+()=>{const v=ri(2,5);return bug('Portée des variables','Le cercle devrait avancer, mais il reste immobile. Touche la ligne mal placée.',['function draw() {','  background(220);','  let x = 0;','  circle(x, 200, 50);',`  x = x + ${v};`,'}'],2,'x est recréée à 0 à chaque image. Il faut la déclarer tout en haut, hors de tout bloc.')},
+()=>vf(...pick([['setup et draw',"Une variable créée avec let dans setup() est utilisable dans draw().",false,"Elle est locale à setup(). Il faut la déclarer hors des blocs."],['setup et draw',"setup() s'exécute une seule fois.",true,"C'est draw() qui se répète, environ 60 fois par seconde."],['setup et draw','noLoop() dans setup() empêche draw() de s\'exécuter.',false,"draw() s'exécute quand même une fois."],['Noms de variables','score et Score désignent la même variable.',false,'La casse compte : ce sont deux variables différentes.'],['Affectation','Pour modifier une variable existante, il faut réécrire let.',false,'let sert à créer. Pour modifier, on écrit seulement x = 5;'],['Variables système','mouseX vaut 0 tant que la souris n\'a pas bougé sur le sketch.',true,'La valeur de départ est 0.']])),
+()=>ordre('Variables système','Remets les lignes dans l\'ordre pour que x contienne la moitié de la largeur du sketch.',['let x;','function setup() {',`  createCanvas(${pick([400,600,800])}, 400);`,'  x = width / 2;','}'],'width ne contient la taille du sketch qu\'après createCanvas().'),
+()=>{const w=ri(0,2),T=['Une traînée de cercles','Un seul cercle, qui suit la souris','Seulement le fond gris'],E=['Le fond n\'est peint qu\'une fois : rien n\'efface les cercles précédents.','Le fond efface l\'image précédente avant chaque nouveau cercle.','background() est exécuté en dernier et recouvre le cercle.'],C='  circle(mouseX, mouseY, 40);';
+ return qcm('Place de background()','On déplace la souris. Que voit-on ?',`function setup() {\n  createCanvas(400, 400);${w===0?'\n  background(220);':''}\n}\n\nfunction draw() {${w===1?'\n  background(220);':''}\n${C}${w===2?'\n  background(220);':''}\n}`,T[w],[...T,'Un cercle immobile en haut à gauche'],E[w])},
+()=>{const a=ri(1,9);let b=ri(1,9);while(b===a)b=ri(1,9);return qcm('Copie de valeur',"Qu'affiche la console ?",`let a = ${a};\nlet b = ${b};\na = b;\nb = a;\nprint(a + ", " + b);`,`${b}, ${b}`,[`${b}, ${a}`,`${a}, ${b}`,`${a}, ${a}`],`a reçoit ${b} et perd sa valeur. Quand b reçoit a, c'est déjà ${b}. Il faudrait une 3e variable pour échanger.`,{run:'last'})},
+()=>ordre('Animation','Remets l\'animation dans l\'ordre : le fond, le dessin, puis le déplacement.',['let x = 0;','function draw() {','  background(220);',`  circle(x, 200, ${pick([30,40,50])});`,`  x = x + ${ri(2,5)};`,'}'],'La variable globale vient en premier. Dans draw() : effacer, dessiner, mettre à jour.')
+];
+const cond=(a,b)=>[[`a > ${a}`,false],[`a >= ${a}`,true],[`a < ${a}`,false],[`b === ${b}`,true],[`b !== ${b}`,false],[`b <= ${b}`,true],[`b < ${b}`,false]];
+const L3=[
+()=>{const v=ri(3,9),p=ri(2,6),m=ri(2,3),r=v*m;return qcm('if séparés','Que vaut x à la fin ?',`let x = ${v};\nif (x > ${v}) {\n  x = x + ${p};\n}\nif (x >= ${v}) {\n  x = x * ${m};\n}\nif (x === ${r}) {\n  x = x + 1;\n}\nprint(x);`,r+1,[r,(v+p)*m,v+1,v],`${v} > ${v} est faux. ${v} >= ${v} est vrai : x = ${r}. Le 3e test utilise la nouvelle valeur : x = ${r+1}.`,{run:'last'})},
+()=>{const s=pick([['haut',[25,15,5]],['bas',[5,15,25]]]),T=s[1],x=pick([8,18,20,30]),i=T.findIndex(t=>x>t),W=['bleu','vert','rose','noir'];return qcm('else if','Quel mot s\'affiche ?',`let x = ${x};\nif (x > ${T[0]}) {\n  print("bleu");\n} else if (x > ${T[1]}) {\n  print("vert");\n} else if (x > ${T[2]}) {\n  print("rose");\n} else {\n  print("noir");\n}`,W[i<0?3:i],W,`${x} > ${T[i]} est le premier test vrai. Avec else if, un seul bloc s'exécute et les suivants sont ignorés.`,{run:'last'})},
+()=>{const a=ri(3,9),b=ri(10,20),C=cond(a,b),A=C.filter(c=>c[0][0]==='a'),B=C.filter(c=>c[0][0]==='b'),ok=[],no=[];for(const x of A)for(const y of B){(x[1]&&y[1]?ok:no).push(`${x[0]} && ${y[0]}`);(x[1]||y[1]?ok:no).push(`${x[0]} || ${y[0]}`)}
+ return qcm('ET et OU',`a vaut ${a} et b vaut ${b}. Quelle condition est vraie ?`,'',pick(ok),mix(no),'Avec &&, les deux tests doivent être vrais. Avec ||, un seul suffit. Attention : une valeur n\'est jamais strictement plus grande qu\'elle-même.',{run:'cond',env:[a,b]})},
+()=>{const a=ri(2,8),b=ri(2,8);const r=a>=5?(b>5?'A':'B'):'C';return qcm('if imbriqués',"Qu'affiche la console ?",`let a = ${a};\nlet b = ${b};\nif (a >= 5) {\n  if (b > 5) {\n    print("A");\n  } else {\n    print("B");\n  }\n} else {\n  print("C");\n}`,r,['A','B','C','Rien'],a>=5?`${a} >= 5 est vrai, on entre. Ensuite ${b} > 5 est ${b>5?'vrai':'faux'}.`:`${a} >= 5 est faux : tout le premier bloc est ignoré, else intérieur compris.`,{run:'last'})},
+()=>{const x=50*ri(1,3),w=pick([80,120,160]);return qcm('Entre deux limites',`Quel test détecte la souris entre les bords gauche et droit de rect(${x}, 100, ${w}, 60) ?`,'',`mouseX > ${x} && mouseX < ${x+w}`,[`mouseX > ${x} || mouseX < ${x+w}`,`mouseX > ${x} && mouseX < ${w}`,`mouseY > ${x} && mouseY < ${x+w}`],`Bord droit : ${x} + ${w} = ${x+w}. Entre deux limites, on écrit &&. Avec ||, le test serait toujours vrai.`)},
+()=>{const v=ri(3,9);return bug('= ou ===','Le cercle est toujours rouge, quelle que soit la valeur de x. Touche la ligne fautive.',['fill(255);',`if (x = ${v}) {`,'  fill(255, 0, 0);','}','circle(200, 200, 80);'],1,`Un seul = range ${v} dans x, et le bloc s'exécute toujours. Pour comparer : x === ${v}.`)},
+()=>{const r=5*ri(2,8);return qcm('Rebond',`Un cercle a un rayon de ${r}, dans un sketch large de 400. Quand son bord droit touche-t-il le bord du sketch ?`,`circle(x, 200, ${2*r});`,`x > ${400-r}`,[`x > 400`,`x > ${400-2*r}`,`x > ${400+r}`],`x est le centre. Le bord est ${r} px plus loin : 400 - ${r} = ${400-r}.`)},
+()=>vf(...pick([['Comparaisons','5 >= 5 est vrai.',true,'>= signifie plus grand ou égal.'],['Comparaisons','7 < 7 est vrai.',false,'< est strict : une valeur n\'est pas plus petite qu\'elle-même.'],['ET et OU','true && false vaut true.',false,'Avec &&, les deux doivent être vrais.'],['ET et OU','false || true vaut true.',true,'Avec ||, un seul vrai suffit.'],['else if','Avec if et else if, deux blocs peuvent s\'exécuter à la suite.',false,'Un seul bloc s\'exécute : le premier dont le test est vrai.'],['Comparaisons','6 !== 4 est vrai.',true,'!== signifie différent de.']])),
+()=>{const gx=pick(['>','<']),gy=pick(['>','<']);return vise('ET et OU','Clique à un endroit où le cercle devient rouge.',`if (mouseX ${gx} 200 && mouseY ${gy} 200) {\n  fill(255, 0, 0);\n} else {\n  fill(255);\n}`,[gx==='>'?200:0,gy==='>'?200:0,gx==='>'?400:200,gy==='>'?400:200],`Il faut être à la fois ${gx==='>'?'à droite':'à gauche'} et ${gy==='>'?'en bas (y descend)':'en haut (y descend)'}.`,{run:'zone'})},
+()=>{const a=ri(4,9),T=[`x > ${a}`,`x >= ${a}`,`x < ${a+1}`,`x === ${a+1}`,`x !== ${a}`,`x <= ${a-1}`,`x > ${a-2}`],s=mix(T).slice(0,4),n=s.filter(t=>[1,2,6].includes(T.indexOf(t))).length;return qcm('if séparés','Combien de messages s\'affichent ?',`let x = ${a};\n${s.map(t=>`if (${t}) { print("ok"); }`).join('\n')}`,n,[0,1,2,3,4].filter(v=>v!==n),'Des if séparés sont tous testés. Vérifie chaque ligne, surtout les limites : > ou >=.',{run:'n'})},
+()=>{const w=pick(['temp','note','age']);return ordre('else if','Remets les tests dans l\'ordre pour que chaque message puisse apparaître.',[`if (${w} > 25) { print("très haut"); }`,`else if (${w} > 15) { print("haut"); }`,`else if (${w} > 5) { print("moyen"); }`,'else { print("bas"); }'],'Le premier test vrai gagne : on part donc du seuil le plus élevé. else ferme toujours la marche.')}
+];
+const loop=()=>{const s=pick([0,0,1,2]),p=ri(1,4),e=ri(6,14),q=pick(['<','<=']),v=[];for(let i=s;q==='<'?i<e:i<=e;i+=p)v.push(i);return{h:`for (let i = ${s}; i ${q} ${e}; ${p===1?'i++':`i = i + ${p}`})`,v,s,p,e,q}};
+const LINE={'Une rangée horizontale':['i * 100','0'],'Une colonne verticale':['0','i * 100'],'d':['i * 100','i * 100'],'m':['i * 100','300 - i * 100']};
+const L4=[
+()=>{const l=loop(),n=l.v.length;return qcm('Nombre de tours','Combien de cercles sont dessinés ?',`${l.h} {\n  circle(i * 20, 200, 10);\n}`,n,[n+1,n-1,l.e,n+2],`i vaut ${l.v.join(', ')} : ${n} tours. ${l.q==='<'?`${l.e} est exclu.`:`Avec <=, on teste aussi ${l.e}.`}`,{run:'shapes'})},
+()=>{const l=loop(),n=l.v.at(-1);return qcm('Nombre de tours','Quelle est la dernière valeur affichée ?',`${l.h} {\n  print(i);\n}`,n,[n+l.p,l.e,n-1,n+1],`Les valeurs sont ${l.v.join(', ')}. La suivante, ${n+l.p}, rend le test faux.`,{run:'last'})},
+()=>{const s=ri(1,3),e=s+ri(2,3);let t=0;const v=[];for(let i=s;i<=e;i++){t+=i;v.push(i)}return qcm('Accumulation','Que vaut total ?',`let total = 0;\nfor (let i = ${s}; i <= ${e}; i++) {\n  total = total + i;\n}\nprint(total);`,t,[t-e,v.length,e,t+e+1],`On ajoute i à chaque tour : ${v.join(' + ')} = ${t}.`,{run:'last'})},
+()=>{const m=ri(2,5),p=ri(2,4),n=3,e=p*n-ri(0,p-1);return qcm('Accumulation','Qu\'affiche la console ?',`let m = 0;\nfor (let i = 0; i < ${e}; i = i + ${p}) {\n  m = m + ${m};\n  print(m);\n}`,[m,2*m,3*m].join(', '),[[0,m,2*m].join(', '),[m,2*m].join(', '),[0,p,2*p].join(', '),String(3*m)],`i vaut 0, ${p}, ${2*p} : 3 tours. m augmente avant l'affichage, et print() est dans la boucle.`,{run:'all'})},
+()=>{const r=ri(2,6),c=ri(2,6);return qcm('Boucles imbriquées','Combien de cercles sont dessinés ?',`for (let y = 0; y < ${r}; y++) {\n  for (let x = 0; x < ${c}; x++) {\n    circle(x * 50, y * 50, 20);\n  }\n}`,r*c,[r+c,r*c-1,(r+1)*(c+1),(r-1)*(c-1)],`La boucle intérieure fait ${c} tours, et recommence ${r} fois : ${r} × ${c} = ${r*c}.`,{run:'shapes'})},
+()=>{const a=ri(2,5);let b=ri(2,5);while(b===a)b=ri(2,5);const f=pick([1,0]);const col=f?a:b,row=f?b:a;return qcm('Boucles imbriquées','Quelle disposition obtient-on ?',`for (let a = 0; a < ${a}; a++) {\n  for (let b = 0; b < ${b}; b++) {\n    circle(50 + ${f?'a':'b'} * 60, 50 + ${f?'b':'a'} * 60, 30);\n  }\n}`,`${row} rangées de ${col}`,[`${col} rangées de ${row}`,`Une rangée de ${a+b}`,`Une diagonale de ${Math.min(a,b)}`],`${f?'a':'b'} sert de x, donc de colonne : ${col} colonnes. ${f?'b':'a'} sert de y : ${row} rangées.`)},
+()=>{const K=Object.keys(LINE),k=pick(K),sp=z=>[0,1,2,3].map(i=>{const [x,y]=LINE[z].map(s=>s==='0'?0:s==='i * 100'?i*100:300-i*100);return `s${x},${y},100`}).join(' ');return qcm('Lire une boucle','Quel dessin correspond à ce code ?',`for (let i = 0; i < 4; i++) {\n  square(${LINE[k][0]}, ${LINE[k][1]}, 100);\n}`,sp(k),K.filter(z=>z!==k).map(sp),{'Une rangée horizontale':'Seul x change : les carrés se suivent sur le bord supérieur.','Une colonne verticale':'Seul y change : les carrés descendent le long du bord gauche.',d:'x et y augmentent ensemble : la diagonale descend.',m:'x augmente pendant que y diminue : la diagonale monte.'}[k],{pic:1,run:'pic'})},
+()=>{const a=ri(5,12);return qcm('Boucle infinie','Laquelle ne s\'arrête jamais ?','',pick([`for (let i = ${a}; i > 0; i++)`,`for (let i = 0; i < ${a}; i--)`]),[`for (let i = ${a}; i > 0; i--)`,`for (let i = ${a}; i < ${a-3}; i++)`,`for (let i = 0; i <= ${a}; i++)`],'La variable s\'éloigne de la limite : le test reste toujours vrai. Une boucle dont le test est faux dès le départ fait zéro tour, sans erreur.')},
+()=>{const s=ri(5,12),e=ri(0,3),q=pick(['>','>=']),n=q==='>'?s-e:s-e+1;return qcm('Nombre de tours','Combien de tours fait cette boucle ?',`for (let i = ${s}; i ${q} ${e}; i--) {\n  print(i);\n}`,n,[n+1,n-1,s],`i va de ${s} à ${q==='>'?e+1:e}, ${q==='>'?`car ${e} est exclu`:`${e} compris`} : ${n} tours.`,{run:'n'})},
+()=>{const s=ri(6,10),d=ri(1,s-1);return qcm('Nombre de tours','Que se passe-t-il ?',`for (let i = ${s}; i < ${d}; i++) {\n  circle(i * 20, 200, 10);\n}`,"Rien n'est dessiné, sans erreur",['La boucle est infinie',`${s-d} cercles sont dessinés`,'Le sketch affiche une erreur'],`${s} < ${d} est faux dès le départ : la boucle fait zéro tour.`)},
+()=>pick([
+ ()=>bug('Portée des variables','Ce code provoque une erreur. Touche la ligne fautive.',[`for (let i = 0; i < ${ri(4,9)}; i++) {`,'  circle(i * 40, 200, 30);','}','print(i);'],3,'i est locale à la boucle : elle n\'existe plus après l\'accolade.'),
+ ()=>{const n=ri(4,9);return bug('Boucle infinie','Le sketch se bloque. Touche la ligne fautive.',['background(220);',`for (let i = 0; i < ${n}; i--) {`,'  circle(i * 40, 200, 30);','}'],1,`i part de 0 et diminue : i < ${n} reste toujours vrai. Il faut i++.`)},
+ ()=>bug('Ordre de dessin','On veut des cercles concentriques, mais on ne voit que le plus grand. Touche la ligne fautive.',['background(220);','for (let d = 40; d <= 360; d = d + 40) {','  fill(d / 2);','  circle(200, 200, d);','}'],1,'Le plus grand est dessiné en dernier et cache les autres. Il faut partir de 360 et diminuer.')])(),
+()=>vf(...pick([['draw ou for','Les cercles d\'une boucle for apparaissent un par un, un par image.',false,'Tous les tours ont lieu pendant un seul passage de draw().'],['Nombre de tours','L\'initialisation d\'une boucle for s\'exécute une seule fois.',true,'Ensuite, seuls le test, le bloc et la mise à jour se répètent.'],['Nombre de tours','Le test d\'une boucle for est vérifié avant chaque tour.',true,'C\'est pourquoi une boucle peut faire zéro tour.'],['draw ou for','draw() sert à animer, for sert à répéter dans une même image.',true,'draw() répète dans le temps, for dans un seul passage.']])),
+()=>{const n=ri(3,9);return ordre('Accumulation','Remets les lignes dans l\'ordre pour afficher une seule fois la somme.',['let total = 0;',`for (let i = 1; i <= ${n}; i++) {`,'  total = total + i;','}','print(total);'],'total est créé avant la boucle, sinon il repartirait de 0. print() vient après l\'accolade pour n\'afficher qu\'une fois.')}
+];
+const arr=n=>{const s=new Set();while(s.size<n)s.add(ri(1,30));return[...s]};
+const L5=[
+()=>{const t=arr(5),i=ri(0,2),j=ri(i+1,4);return qcm('Indices',"Qu'affiche la console ?",`let t = [${t.join(', ')}];\nprint(t[${i}] + t[${j}]);`,t[i]+t[j],[i?t[i-1]+t[j-1]:i+j,i+j,t[i]+(t[j+1]??t[0])],`Les indices partent de 0 : t[${i}] vaut ${t[i]} et t[${j}] vaut ${t[j]}.`,{run:'last'})},
+()=>{const t=arr(ri(4,6)),i=ri(1,t.length-1);return qcm('Indices',`Quel est l'indice de la valeur ${t[i]} ?`,`let t = [${t.join(', ')}];`,i,[i+1,i-1,t[i]],`On compte la place à partir de 0 : ${t[i]} est à l'indice ${i}, c'est le ${i+1}e élément.`)},
+()=>{const t=arr(3),p=pick([['+',(a,i)=>a+i],['*',(a,i)=>a*i]]),r=t.map(p[1]);return qcm('Modifier un tableau','Que contient t à la fin ?',`let t = [${t.join(', ')}];\nfor (let i = 0; i < t.length; i++) {\n  t[i] = t[i] ${p[0]} i;\n}\nprint(t.join(", "));`,r.join(', '),[t.map((a,i)=>p[1](a,i+1)).join(', '),t.join(', '),t.map((a,i)=>p[1](a,i+2)).join(', ')],`i est l'indice : 0, puis 1, puis 2. On obtient ${r.join(', ')}.`,{run:'last'})},
+()=>{const t=arr(ri(2,4)),k=ri(1,3);return qcm('Longueur',"Qu'affiche la console ?",`let t = [${t.join(', ')}];\n${arr(k).map(v=>`t.push(${v});`).join('\n')}\nprint(t.length);`,t.length+k,[t.length,t.length+k-1,t.length+k+1],`${t.length} éléments au départ, plus ${k} avec push(). length compte les éléments.`,{run:'last'})},
+()=>{const t=arr(ri(4,6)),w=pick(['notes','tailles','scores']);return qcm('Longueur','Comment lire le dernier élément, quelle que soit la taille du tableau ?',`let ${w} = [${t.join(', ')}];`,`${w}[${w}.length - 1]`,[`${w}[${w}.length]`,`${w}.length`,`${w}[${t.length}]`],`Le dernier indice est toujours la longueur moins 1. ${w}[${t.length}] n'existe pas.`)},
+()=>{const t=arr(4);return pick([()=>bug('Longueur','La boucle fait un tour de trop. Touche la ligne fautive.',[`let t = [${t.join(', ')}];`,'for (let i = 0; i <= t.length; i++) {','  circle(40 + i * 80, 200, t[i]);','}'],1,'Avec <=, i atteint 4 et t[4] n\'existe pas. Il faut i < t.length.'),()=>bug('Indices','Le premier élément n\'est jamais dessiné. Touche la ligne fautive.',[`let t = [${t.join(', ')}];`,'for (let i = 1; i < t.length; i++) {','  circle(40 + i * 80, 200, t[i]);','}'],1,'Le premier indice est 0, pas 1.')])()},
+()=>{const a=ri(1,5),b=a+ri(4,9);return qcm('random()',`Quelle expression tire un entier de ${a} à ${b}, les deux compris ?`,'',`int(random(${a}, ${b+1}))`,[`int(random(${a}, ${b}))`,`random(${a}, ${b})`,`int(random(${b}))`],`Le maximum n'est jamais atteint et int() coupe les décimales : il faut aller jusqu'à ${b+1}.`)},
+()=>{const n=pick([50,100,200,400]),p=pick([1,2,3]);return qcm('Probabilité',`On dessine ${n} carrés. Combien seront noirs ?`,`if (random() < 0.${p}) {\n  fill(0);\n} else {\n  fill(255);\n}`,`Environ ${n*p/10}`,[`Exactement ${n*p/10}`,`Environ ${n-n*p/10}`,`Environ ${n*p/5}`],`${p} chance${p>1?'s':''} sur 10 pour chaque carré : ${n*p/10} en moyenne. Le nombre exact change à chaque exécution.`)},
+()=>pick([()=>qcm('random() ou noise()','On veut un mouvement fluide, comme une flamme. Que choisir ?','','noise(t), avec t qui augmente un peu',['random(400) dans draw()','noise(5), avec une valeur fixe','random() dans setup()'],'noise() donne des valeurs proches les unes des autres, à condition de faire avancer son paramètre. random() saute.'),()=>qcm('random() ou noise()','Le cercle reste immobile. Que faut-il ajouter dans draw() ?','let t = 0;\n\nfunction draw() {\n  background(220);\n  circle(noise(t) * width, 200, 30);\n}','t = t + 0.01;',['let t = 0;','t = 0.01;','noLoop();'],'Avec un t fixe, noise(t) renvoie toujours la même valeur.')])(),
+()=>{const s=ri(2,6);return qcm('Souris',`On garde le bouton enfoncé ${s} secondes. Combien de fois le bloc mousePressed() s'exécute-t-il ?`,'','Une fois',[`${s} fois`,`Environ ${60*s} fois`,'Aucune fois'],'mousePressed() s\'exécute une fois par clic. C\'est la variable mouseIsPressed qui reste vraie pendant l\'appui.')},
+()=>{const k=pick(['f','s','a','r']);return bug('Clavier',`Appuyer sur ${k} provoque une erreur. Touche la ligne fautive.`,['function keyPressed() {',`  if (key === ${k}) {`,'    save();','  }','}'],1,`key contient du texte : il faut des guillemets, key === "${k}". Sinon p5 cherche une variable nommée ${k}.`)},
+()=>vf(...pick([['random()','random(10) peut donner exactement 10.',false,'Le maximum est exclu.'],['random()','int(7.9) vaut 8.',false,'int() supprime les décimales sans arrondir : 7.'],['Plein écran','fullscreen(true) fonctionne directement dans setup().',false,'Le navigateur exige un clic ou une touche.'],['Longueur','length s\'écrit sans parenthèses.',true,'C\'est une propriété. push() est une méthode, avec parenthèses.'],['Plein écran','Le plein écran agrandit automatiquement le sketch.',false,'Il agrandit la page. C\'est resizeCanvas() qui agrandit le sketch.']])),
+()=>{let x=P(),y=P();while(x===y)y=P();return vise('Souris',`Clique là où mouseX vaut environ ${x} et mouseY environ ${y}.`,'',near(x,y),`mouseX se lit depuis la gauche, mouseY depuis le haut : (${x}, ${y}).`)},
+()=>{const t=arr(4);return ordre('Modifier un tableau','Remets les lignes dans l\'ordre pour dessiner un cercle par valeur.',[`let t = [${t.join(', ')}];`,'for (let i = 0; i < t.length; i++) {','  let d = t[i];','  circle(40 + i * 80, 200, d);','}'],'Le tableau d\'abord, puis la boucle. On lit t[i] avant de l\'utiliser.')}
+];
+const LV=[
+{t:'Le paysage',s:'Coordonnées, formes, couleurs',g:L1},
+{t:'Le train',s:'Variables, setup() et draw()',g:L2},
+{t:'Le robot',s:'Conditions, ET, OU',g:L3},
+{t:'La ville',s:'Boucles, simples et imbriquées',g:L4},
+{t:'L\'égaliseur',s:'Tableaux, souris, clavier, hasard',g:L5}];
+const $=i=>document.getElementById(i),app=$('app'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nb=s=>esc(s).replace(/ ([?:;!])/g,'\u00a0$1');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,KEY='repare-sketch-v1',NQ=10;
+let S={v:'home',best:{},not:{},run:null,boss:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+// Les dessins : une pièce non réparée reste un tracé en pointillés
+function scene(cv,l,n,t){
+  const w=cv.clientWidth||300,D=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(w*D)){cv.width=cv.height=Math.round(w*D)}
+  const g=cv.getContext('2d');g.setTransform(cv.width/400,0,0,cv.height/400,0,0);const full=n>=NQ;
+  const sky=['#8fd3ff','#ffd9a0','#ffc2d4','#1a1446','#2b0f45','#0a0f3a'][l];
+  g.fillStyle=full?sky:'#0f2a80';g.fillRect(0,0,400,400);
+  if(!full){g.strokeStyle='rgba(255,255,255,.09)';g.lineWidth=1;g.setLineDash([]);g.beginPath();for(let i=40;i<400;i+=40){g.moveTo(i,0);g.lineTo(i,400);g.moveTo(0,i);g.lineTo(400,i)}g.stroke()}
+  let on=false;const p=(i,f)=>{on=i<n;f()};
+  const sh=(path,col)=>{g.beginPath();path();if(on){g.fillStyle=col;g.fill()}else{g.setLineDash([7,6]);g.lineWidth=2;g.strokeStyle='rgba(255,255,255,.6)';g.stroke()}};
+  const c=(x,y,d,col)=>sh(()=>g.arc(x,y,Math.max(d,0)/2,0,7),col),r=(x,y,a,b,col)=>sh(()=>g.rect(x,y,a,b),col),po=(col,...q)=>sh(()=>{q.forEach((v,i)=>i%2||(i?g.lineTo(v,q[i+1]):g.moveTo(v,q[i+1])));g.closePath()},col);
+  const s=Math.sin(t/500);
+  if(l===0){
+    p(0,()=>c(320,80,80+s*8,'#ffd21f'));p(1,()=>{const x=((t*.02)%480);const k=x>380?x-480:x;c(60+k,90,46,'#fff');c(92+k,78,60,'#fff');c(126+k,92,44,'#fff')});
+    p(2,()=>po('#7f8fc9',-20,290,110,130,240,290));p(3,()=>po('#5f6fb0',150,290,270,160,420,290));p(4,()=>r(0,285,400,120,'#4caf50'));
+    p(5,()=>r(120,220,120,100,'#fff3d6'));p(6,()=>po('#d8433b',105,222,180,160,255,222));p(7,()=>r(165,265,32,55,'#7b4a2b'));p(8,()=>r(205,238,24,24,Math.floor(t/900)%2?'#ffe36b':'#8fd3ff'));
+    p(9,()=>{r(305,240,16,80,'#7b4a2b');c(313+s*3,222,80,'#2f8f3a')})}
+  if(l===1){const x=full?((t*.08+430)%860)-430:0,b=Math.abs(s)*2;
+    p(8,()=>{r(0,322,400,6,'#5b4636');for(let i=0;i<10;i++)r(12+i*40,328,16,10,'#8a6a50')});
+    g.save();g.translate(x,-b);
+    p(5,()=>r(24,210,130,90,'#2f7de1'));p(9,()=>{for(let i=0;i<3;i++)r(36+i*38,226,26,30,'#fff6c9')});p(3,()=>r(174,180,80,120,'#e23c3c'));p(4,()=>r(190,198,48,36,'#fff6c9'));
+    p(2,()=>r(254,230,104,70,'#e23c3c'));p(1,()=>po('#333',312,230,304,185,344,185,336,230));p(0,()=>{for(let i=0;i<3;i++){const k=(t/40+i*22)%66;c(324-k*1.1,168-k,20+k*.35,'#fff')}});
+    p(6,()=>{c(205,302,46,'#222');c(260,306,36,'#222');c(305,306,36,'#222');c(342,306,36,'#222')});p(7,()=>{c(56,306,36,'#222');c(122,306,36,'#222')});g.restore()}
+  if(l===2){const bl=t%2600>2450;
+    p(0,()=>r(196,52,8,40,'#555'));p(1,()=>c(200,46,26,Math.floor(t/600)%2?'#ff2f6d':'#ffd21f'));p(9,()=>{r(150,318,30,56,'#555');r(220,318,30,56,'#555')});p(8,()=>{r(70,226+s*10,46,20,'#555');r(284,226-s*10,46,20,'#555')});
+    p(2,()=>r(120,90,160,100,'#3d5afe'));p(3,()=>c(165,132,bl?6:36,'#fff'));p(4,()=>c(235,132,bl?6:36,'#fff'));p(5,()=>r(160,162,80,12+Math.max(0,s)*8,'#ffd21f'));p(6,()=>r(116,200,168,120,'#2a3eb1'));p(7,()=>{for(let i=0;i<3;i++)c(156+i*44,260,28,['#ff2f6d','#ffd21f','#35d07f'][(i+Math.floor(t/500))%3])})}
+  if(l===3){
+    p(0,()=>c(325,70,64,'#fff4b8'));
+    [[16,170,84,'#7a5cff'],[106,110,76,'#ff5c8a'],[190,200,92,'#22b8cf'],[290,150,92,'#ff9f43']].forEach(([x,y,w2,col],k)=>{p(1+k*2,()=>r(x,y,w2,370-y,col));p(2+k*2,()=>{const nx=Math.floor((w2-10)/22);for(let j=0;j<(350-y)/34-1;j++)for(let i=0;i<nx;i++)r(x+10+i*22,y+14+j*34,13,18,full&&(i*7+j*13+k*5+Math.floor(t/900))%5===0?'#1a1446':'#ffe98a')})});
+    p(9,()=>r(0,368,400,32,'#0c0a26'))}
+  if(l===4)for(let i=0;i<10;i++)p(i,()=>{const h=[90,150,220,170,270,240,190,260,140,100][i]*(full?.72+.28*Math.sin(t/260+i*1.3):1);r(24+i*36,350-h,28,h,`hsl(${300+i*18},90%,62%)`)});
+  if(l===5){const y=full?s*10:0;
+    p(0,()=>{for(let i=0;i<16;i++)c((i*97)%400,((i*61)+(full?t*.09:0))%400,4+i%3*2,'#fff')});p(1,()=>c(70,90,74,'#ff9f43'));p(2,()=>c(345,300,46,'#cfd6ff'));
+    g.save();g.translate(0,y);p(3,()=>po('#ffb020',176,300,200,350+Math.abs(s)*24,224,300));p(4,()=>po('#e23c3c',160,220,120,300,160,290));p(5,()=>po('#e23c3c',240,220,280,300,240,290));p(6,()=>r(160,140,80,160,'#f4f6ff'));p(7,()=>po('#e23c3c',160,140,200,70,240,140));p(8,()=>c(200,180,42,'#3fc1ff'));p(9,()=>r(160,250,80,18,'#e23c3c'));g.restore()}
+}
+let raf=0,shown=[];
+const paint=(t)=>{shown.forEach(([id,l,n])=>{const c=$(id);if(c)scene(c,l,n,n>=NQ&&!still?t:0)})};
+function scenes(list){cancelAnimationFrame(raf);shown=list;paint(0);if(!still&&list.some(x=>x[2]>=NQ)){const f=t=>{paint(t);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}}
+addEventListener('resize',()=>paint(0));
+
+const spec=(d,x='')=>`<svg viewBox="0 0 400 400" ${x}><rect width="400" height="400" fill="#dcdcdc"/>${d.split(' ').map(p=>{const n=p.slice(1).split(',');return p[0]==='c'?`<circle cx="${n[0]}" cy="${n[1]}" r="${n[2]/2}" fill="#fff" stroke="#111" stroke-width="4"/>`:`<rect x="${n[0]}" y="${n[1]}" width="${n[2]}" height="${n[2]}" fill="#fff" stroke="#111" stroke-width="4"/>`}).join('')}</svg>`;
+const isc=s=>/[=<>()\[\]$_]|^\S+-\S+$/.test(s)&&!/ (dans|avec) /.test(s);
+const optHtml=(q,sel,show)=>`<div class="o${q.pic?' pic':''}${q.vf?' two':''}">${q.o.map((s,i)=>`<button data-o="${i}" ${show?'disabled':''} aria-pressed="${i===sel}" class="${show?(i===q.a?'ok':i===sel?'no':''):i===sel?'sel':''}">${q.pic?spec(s,`role="img" aria-label="Dessin ${i+1}"`):`<span class="${isc(s)?'m':''}">${esc(s)}</span>`}${show&&i===q.a?'<em>Juste</em>':show&&i===sel?'<em>Ton choix</em>':''}</button>`).join('')}</div>`;
+const head=q=>`<p class="tag">${esc(q.n)}</p><h2>${nb(q.q)}</h2>${q.c?`<pre>${esc(q.c)}</pre>`:''}`;
+const note=(q,ok)=>{const x=S.not[q.n]||[0,0];x[ok?0:1]++;S.not[q.n]=x};
+const go=v=>{S.v=v;save();draw();scrollTo(0,0)};
+
+function home(){
+  const B=S.best;
+  app.innerHTML=`<section class="hero"><h1>Répare le sketch</h1><p>Six dessins p5.js sont en panne. Chaque bonne réponse répare une pièce, et le dessin complet s'anime.</p></section>
+  <div class="lv">${[...LV,{t:'Boss : la fusée',s:'Examen blanc, 20 questions, 60 min'}].map((l,i)=>`<button data-l="${i}"><canvas id="h${i}"></canvas><strong>${esc(l.t)}</strong><span>${esc(l.s)}</span><small>${i<5?(B[i]?`${B[i].n>=NQ?'Réparé':B[i].n+' pièces sur 10'}${B[i].p?` · record ${B[i].p} pts`:''}`:'En panne'):(B[5]?`Meilleure note : ${B[5].p} / 20`:'Pas encore tenté')}</small></button>`).join('')}</div>
+  <p class="mut">Les niveaux image et son manquent : le jeu ne couvre que le code. Envoie les syllabus de Bries et de Schmitz à Claude pour les ajouter.</p>`;
+  scenes([0,1,2,3,4,5].map(i=>['h'+i,i,B[i]?B[i].n:0]));
+  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(l===5)return go('boss');if(!S.run||S.run.l!==l||S.run.end)start(l);go('play')});
+}
+function start(l){S.run={l,queue:mix(LV[l].g.map((_,i)=>i)),n:0,lives:3,free:false,pts:0,streak:0,miss:{},q:null,ans:null};nextQ()}
+function nextQ(){const R=S.run;if(!R.queue.length)R.queue=mix(LV[R.l].g.map((_,i)=>i));R.gi=R.queue.shift();R.q=LV[R.l].g[R.gi]();R.ans=null;R.ok=null;R.pick=[]}
+function answer(a,ok){const R=S.run,q=R.q;R.ans=a;R.ok=ok;note(q,ok);
+  if(ok){R.streak++;R.gain=100+Math.min(R.streak-1,5)*20;R.pts+=R.gain;R.n++}
+  else{R.streak=0;R.gain=0;if(!R.free)R.lives--;R.miss[q.n]=(R.miss[q.n]||0)+1;R.queue.splice(Math.min(2,R.queue.length),0,R.gi)}
+  const b=S.best[R.l]||{n:0,p:0};b.n=Math.max(b.n,R.n);if(R.n>=NQ&&!R.free)b.p=Math.max(b.p,R.pts);S.best[R.l]=b;
+  save();draw();const f=$('fb');if(f){f.focus({preventScroll:true});f.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}}
+function play(){
+  const R=S.run;if(!R)return go('home');
+  if(R.end)return endLevel();
+  const q=R.q,done=R.ans!==null;let z='';
+  if(q.k==='qcm')z=optHtml(q,R.ans,done);
+  if(q.k==='bug')z=`<div class="lines">${q.l.map((s,i)=>`<button data-b="${i}" ${done?'disabled':''} class="${done?(i===q.a?'ok':i===R.ans?'no':''):''}"><i>${i+1}</i><span>${esc(s)}</span></button>`).join('')}</div>`;
+  if(q.k==='vise'){const v=R.ans;z=`<div class="aim"><svg id="aim" viewBox="0 0 400 400" tabindex="0" role="application" aria-label="Sketch de 400 sur 400. Flèches pour déplacer le viseur, Entrée pour valider."><rect width="400" height="400" fill="#dcdcdc"/><text x="8" y="22">(0, 0)</text>${done?`<rect class="z" x="${q.zone[0]}" y="${q.zone[1]}" width="${q.zone[2]-q.zone[0]}" height="${q.zone[3]-q.zone[1]}"/><circle cx="${v[0]}" cy="${v[1]}" r="8" fill="${R.ok?'#0b6b43':'#c9104f'}"/>`:'<g id="cr" visibility="hidden"><path d="M-14 0H14M0 -14V14" stroke="#c9104f" stroke-width="4"/></g>'}</svg><p class="mut d">Sketch de 400 × 400. ${done?`Tu as cliqué en (${v[0]}, ${v[1]}).`:''}</p></div>`}
+  if(q.k==='ordre'){const P=done?R.ans:R.pick;z=`<div class="ord"><div class="lines">${P.map((i,k)=>`<button data-r="${k}" ${done?'disabled':''} class="${done?(q.l[i]===q.l[k]?'ok':'no'):''}"><i>${k+1}</i><span>${esc(q.l[i])}</span></button>`).join('')||'<p class="mut d">Touche les lignes dans le bon ordre. Touche une ligne placée pour la retirer.</p>'}</div>${done?(R.ok?'':`<p class="d"><b>Le bon ordre :</b></p><pre>${esc(q.l.join('\n'))}</pre>`):`<div class="lines pool">${q.m.filter(i=>!P.includes(i)).map(i=>`<button data-p="${i}"><span>${esc(q.l[i].trim())}</span></button>`).join('')}</div><button class="go" id="okO" ${P.length<q.l.length?'disabled':''}>Valider l'ordre</button>`}</div>`}
+  const dead=done&&!R.free&&R.lives<=0,win=R.n>=NQ;
+  app.innerHTML=`<div class="play"><aside><canvas id="sc"></canvas><div class="hud"><span>Pièces <b>${R.n} / 10</b></span><span>${R.free?'Sans vies':`Vies <b>${R.lives}</b>`}</span><span>Points <b>${R.pts}</b></span></div></aside>
+  <section class="card">${head(q)}${z}${done?`<div id="fb" class="fb" tabindex="-1" role="status"><p><b class="${R.ok?'okT':'noT'}">${R.ok?`Pièce réparée, +${R.gain} points${R.streak>1?` (série de ${R.streak})`:''}`:'Raté'}</b></p><p>${nb(q.e)}</p>${!R.ok&&!dead?'<p>Cette question reviendra bientôt sous une autre forme.</p>':''}${dead?'<p>Plus de vies. Tu peux continuer à réparer, mais sans record de points.</p>':''}<div class="act">${dead?'<button class="go" id="free">Continuer sans vies</button><button id="again">Recommencer</button>':`<button class="go" id="next">${win?'Voir le dessin':'Question suivante'}</button>`}</div></div>`:''}</section></div>`;
+  scenes([['sc',R.l,R.n]]);
+  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>answer(+b.dataset.o,+b.dataset.o===q.a));
+  app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>answer(+b.dataset.b,+b.dataset.b===q.a));
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{R.pick.push(+b.dataset.p);save();draw()});
+  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{R.pick.splice(+b.dataset.r,1);save();draw()});
+  if($('okO'))$('okO').onclick=()=>answer([...R.pick],R.pick.every((i,k)=>q.l[i]===q.l[k]));
+  const A=$('aim');if(A&&!done){const hit=(x,y)=>answer([x,y],x>=q.zone[0]&&x<=q.zone[2]&&y>=q.zone[1]&&y<=q.zone[3]);let cx=200,cy=200;
+    A.onclick=e=>{const b=A.getBoundingClientRect();hit(Math.round((e.clientX-b.left)/b.width*400),Math.round((e.clientY-b.top)/b.height*400))};
+    A.onkeydown=e=>{const m={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(m){e.preventDefault();cx=Math.max(0,Math.min(400,cx+m[0]));cy=Math.max(0,Math.min(400,cy+m[1]));$('cr').setAttribute('visibility','visible');$('cr').setAttribute('transform',`translate(${cx} ${cy})`)}else if(e.key==='Enter'){e.preventDefault();hit(cx,cy)}}}
+  if($('next'))$('next').onclick=()=>{if(win)R.end=true;else nextQ();go('play')};
+  if($('free'))$('free').onclick=()=>{R.free=true;nextQ();go('play')};
+  if($('again'))$('again').onclick=()=>{start(R.l);go('play')};
+}
+function endLevel(){const R=S.run,M=Object.entries(R.miss).sort((a,b)=>b[1]-a[1]);
+  app.innerHTML=`<div class="play"><aside><canvas id="sc"></canvas></aside><section class="card"><h2 class="xl">Dessin réparé</h2><p>${R.pts} points${R.free?', sans record car tu as continué sans vies':''}.</p>${M.length?`<p><b>À revoir :</b></p><ul>${M.map(([n,k])=>`<li>${esc(n)} : ${k} erreur${k>1?'s':''}</li>`).join('')}</ul>`:'<p>Aucune erreur sur ce niveau.</p>'}<div class="act"><button class="go" id="nx">${R.l<4?'Niveau suivant':'Affronter le boss'}</button><button id="again">Rejouer</button></div></section></div>`;
+  scenes([['sc',R.l,NQ]]);$('again').onclick=()=>{start(R.l);go('play')};$('nx').onclick=()=>{if(R.l<4){start(R.l+1);go('play')}else go('boss')}}
+
+let tick=0;const left=()=>Math.max(0,Math.round((S.boss.end-Date.now())/1000)),ms=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function newBoss(){const Q=[];LV.forEach(l=>{let k=0;for(const g of mix(l.g)){if(k===4)break;let q=g();for(let i=0;i<8&&(q.k!=='qcm'||q.vf);i++)q=g();if(q.k==='qcm'&&!q.vf){Q.push(q);k++}}});S.boss={q:mix(Q),a:{},i:0,end:Date.now()+36e5}}
+function endBoss(){const B=S.boss;B.done=true;B.p=B.q.filter((q,i)=>B.a[i]===q.a).length;B.q.forEach((q,i)=>note(q,B.a[i]===q.a));const b=S.best[5]||{n:0,p:0};S.best[5]={p:Math.max(b.p,B.p),n:Math.max(b.n,Math.floor(B.p/2))};go('boss')}
+function boss(){const B=S.boss;
+  if(!B){app.innerHTML=`<div class="play"><aside><canvas id="sc"></canvas></aside><section class="card"><h2 class="xl">Boss : la fusée</h2><p>20 QCM tirés des cinq niveaux, en 60 minutes, comme le test blanc du cours. Aucune correction avant la fin.</p><p>Deux bonnes réponses réparent une pièce.</p><div class="act"><button class="go" id="st">Commencer</button></div></section></div>`;scenes([['sc',5,S.best[5]?S.best[5].n:0]]);$('st').onclick=()=>{newBoss();go('boss')};return}
+  if(!B.done&&left()<=0)return endBoss();
+  if(B.done){app.innerHTML=`<div class="play"><aside><canvas id="sc"></canvas></aside><section class="card"><h2 class="xl">${B.p} / 20</h2><p>${B.p>=16?'La fusée est prête. Revois seulement tes erreurs.':B.p>=10?'La moyenne y est. Rejoue les niveaux de tes erreurs.':'Rejoue les niveaux un par un avant de retenter.'}</p><div class="act"><button class="go" id="st">Nouvel essai</button></div></section></div><h2 class="on">Corrections</h2>${B.q.map((q,i)=>`<section class="card cor"><p class="tag">Question ${i+1}${B.a[i]===undefined?', sans réponse':''}</p>${head(q)}${optHtml(q,B.a[i],true)}<div class="fb"><p>${nb(q.e)}</p></div></section>`).join('')}`;scenes([['sc',5,Math.floor(B.p/2)]]);$('st').onclick=()=>{newBoss();go('boss')};return}
+  const q=B.q[B.i],n=Object.keys(B.a).length;
+  app.innerHTML=`<section class="card solo"><div class="hud ink"><span>Question <b>${B.i+1} / 20</b></span><span>Répondues <b>${n}</b></span><span>Temps <b id="tm">${ms(left())}</b></span></div>${head(q)}${optHtml(q,B.a[B.i],false)}<div class="act"><button id="pv" ${B.i?'':'disabled'}>Précédente</button>${B.i<19?'<button class="go" id="nx">Suivante</button>':''}<button id="en">${B.sure?`Confirmer (${20-n} sans réponse)`:'Terminer'}</button></div></section>`;scenes([]);
+  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{B.a[B.i]=+b.dataset.o;B.sure=false;save();draw()});
+  const mv=d=>()=>{B.i+=d;B.sure=false;go('boss')};$('pv').onclick=mv(-1);if($('nx'))$('nx').onclick=mv(1);
+  $('en').onclick=()=>{if(n<20&&!B.sure){B.sure=true;draw()}else endBoss()};
+  tick=setInterval(()=>{if(left()<=0)endBoss();else if($('tm'))$('tm').textContent=ms(left())},1000)}
+
+let wipe=false;
+function stats(){const N=Object.entries(S.not).map(([n,[a,b]])=>({n,a,t:a+b,r:a/(a+b)})).sort((x,y)=>x.r-y.r||y.t-x.t);
+  app.innerHTML=`<section class="card solo"><h2 class="xl">Notions à revoir</h2>${N.length?`<p>De la moins à la mieux maîtrisée, tous niveaux confondus.</p>${N.map(x=>`<div class="bar"><span>${esc(x.n)}</span><div><i style="width:${x.r*100}%"></i></div><span>${x.a} / ${x.t}</span></div>`).join('')}`:'<p>Joue un premier niveau : tes résultats par notion apparaîtront ici.</p>'}<p class="mut d">Ta progression reste dans ce navigateur, sur cet appareil.</p><div class="act"><button id="wp">${wipe?'Confirmer : tout effacer':'Effacer ma progression'}</button></div></section>`;scenes([]);
+  $('wp').onclick=()=>{if(wipe){S={v:'stats',best:{},not:{},run:null,boss:null};wipe=false;save()}else wipe=true;draw()}}
+function draw(){clearInterval(tick);$('n-home').setAttribute('aria-pressed',S.v==='home');$('n-stats').setAttribute('aria-pressed',S.v==='stats');({home,play,boss,stats}[S.v]||home)()}
+$('n-home').onclick=()=>{wipe=false;go('home')};$('n-stats').onclick=()=>{wipe=false;go('stats')};
+draw();
+}
+</script></body></html>

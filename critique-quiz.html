@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz Critique des sources</title>
+<meta name="claude:search" content="Quiz de révision en français pour le cours Critique des sources : QCM, vrai/faux et études de cas classés par thème. On s'entraîne avec correction immédiate, on reprend ses erreurs et on passe un examen blanc d'une heure avec corrections détaillées. Présentation rouge, noir et blanc inspirée des affiches constructivistes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151313);--ink:light-dark(#161313,#f5f1f0);--soft:light-dark(#5b5452,#b9b0ad);--line:light-dark(#d9d3d1,#443e3c);--panel:light-dark(#f3f0ef,#221f1e);--red:light-dark(#c8201a,#c8201a);--redtxt:light-dark(#b01812,#ff8a80);--ok:light-dark(#0b6b57,#6fd6bd);--okbg:light-dark(#e0f2ed,#12332c);--kobg:light-dark(#fbe6e4,#401916)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:28px}h3{font-size:20px}p{margin:0}
+.w{max-width:1040px;margin:auto;padding-inline:max(16px,4vw)}
+button{font:600 17px/1.25 "Source Sans 3",system-ui,sans-serif;color:inherit;background:none;border:2px solid var(--ink);min-height:44px;padding:8px 18px;cursor:pointer;border-radius:0}
+button:hover{background:var(--panel)}button.go{background:var(--red);border-color:var(--red);color:#fff}button.go:hover{background:#a51812}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--redtxt);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.soft{color:var(--soft)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><div style="background:#1b2350;font:16px/1.3 system-ui,sans-serif"><a href="./" style="display:inline-block;color:#fff;padding:12px max(16px,4vw);text-decoration:none">← Tous les cours</a></div>
+<style>
+.hero{background:var(--red);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:16px}
+.hero h1{font-size:clamp(29px,6vw,52px)}.hero p{margin-top:10px;max-width:34ch}
+.hero svg{display:block;width:100%;height:auto}
+nav{background:#161313;color:#fff}
+nav .w{display:flex;overflow-x:auto}
+nav button{border:0;flex:none;padding:14px 18px;color:#fff;border-bottom:4px solid transparent}
+nav button:hover{background:#352f2e}nav button[aria-selected=true]{border-color:#ff5a50}
+main{padding-block:28px 64px}
+@media(max-width:560px){.hero .w{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}nav button{padding:14px 12px}}
+</style>
+<header class="hero" id="hero"><div class="w">
+<div style="padding-block:24px"><h1>Critique des sources</h1><p id="tag">QCM, vrai/faux et études de cas.</p></div>
+<svg viewBox="0 0 440 230" role="img" aria-label="Un mégaphone examiné à la loupe">
+<path d="M440 0 170 96v38l270 96z" fill="#e8453c"/><path d="M440 40 190 108v14l250 68z" fill="#c8201a"/>
+<g transform="rotate(-8 130 120)"><path d="M62 92h44l92-52v150l-92-52H62z" fill="#161313"/><path d="M62 115h44l92 26v49l-92-52H62z" fill="#352f2e"/><rect x="190" y="32" width="16" height="166" fill="#fff"/><path d="M74 138h28l12 58H86z" fill="#161313"/><rect x="46" y="98" width="16" height="34" fill="#fff"/></g>
+<path d="m343 160 58 58" stroke="#161313" stroke-width="20"/><circle cx="300" cy="112" r="66" fill="#fff"/><circle cx="300" cy="112" r="66" fill="none" stroke="#161313" stroke-width="14"/>
+<text x="300" y="106" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-weight="600" font-size="34" fill="#161313">QUI</text><text x="300" y="141" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-weight="600" font-size="27" fill="#c8201a">PARLE ?</text>
+</svg></div></header>
+<nav id="nav"><div class="w" role="tablist">
+<button role="tab" id="tab-train" data-tab="train">S'entraîner</button><button role="tab" id="tab-err" data-tab="err">Mes erreurs</button><button role="tab" id="tab-exam" data-tab="exam">Examen blanc</button></div></nav>
+
+<style>
+.opts{border:0;padding:0;margin:0 0 20px}.opts legend{font-weight:700;padding:0;margin-bottom:8px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.themes{list-style:none;padding:0;margin:0 0 20px;border-top:2px solid var(--ink)}
+.themes label{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(90px,30%);gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.themes input{width:22px;height:22px;accent-color:#c8201a;margin:0}.themes b{display:block;line-height:1.25}
+.bar{height:10px;background:var(--panel);display:flex}.bar i{background:var(--ok)}.bar i+i{background:var(--red)}
+.themes small,.small{font-size:15px;color:var(--soft)}
+.start{position:sticky;bottom:0;background:var(--bg);padding-block:12px;border-top:2px solid var(--ink)}
+.q{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}
+.prog{height:6px;background:var(--panel);margin-bottom:22px}.prog i{display:block;height:100%;background:var(--red)}
+.q h2{font-size:clamp(23px,4vw,29px);line-height:1.22;margin:8px 0 18px;text-wrap:pretty}
+.doc{background:var(--panel);padding:16px 18px;margin:12px 0;white-space:pre-line}.doc b{display:block;margin-bottom:4px}
+.ans{display:grid;gap:10px;margin-bottom:18px}
+.ans button{text-align:left;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:400;border-width:1px;padding:12px 14px;opacity:1}
+.ans kbd{font:600 16px Oswald,sans-serif;color:var(--soft)}.ans em{font:700 15px "Source Sans 3",sans-serif}
+.ans .sel{border:3px solid var(--ink);padding:10px 12px;font-weight:600}
+.ans .good{background:var(--okbg);border:2px solid var(--ok)}.ans .bad{background:var(--kobg);border:2px solid var(--redtxt)}
+.why{padding:14px 0 18px;border-top:2px solid var(--ink)}.why b{font-size:19px}.why p{margin-top:4px;max-width:66ch}
+.clock{font:600 26px Oswald,sans-serif;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-block:22px}.grid button{padding:0;border-width:1px}.grid .done{background:var(--ink);color:var(--bg)}.grid .cur{outline:3px solid var(--redtxt);outline-offset:1px}.grid .flag{border-bottom:6px solid var(--red)}
+.score{font:600 clamp(60px,14vw,112px)/1 Oswald,sans-serif}.score small{font-size:.4em}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;margin-bottom:28px;align-items:center}@media(max-width:640px){.res{grid-template-columns:minmax(0,1fr)}}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) 34% 48px;gap:4px 12px;align-items:center;font-size:16px;line-height:1.3}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:28px}details p{margin-top:8px;max-width:70ch}
+.ko{color:var(--redtxt);font-weight:700}.okk{color:var(--ok);font-weight:700}
+.warn{background:var(--kobg);padding:14px 16px;margin-block:14px}.warn .row{margin-top:10px}
+.lead{margin:8px 0 20px;max-width:62ch}ul.facts{padding-left:20px;margin:0 0 20px;max-width:64ch}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;margin-bottom:12px}.chk input{width:22px;height:22px;accent-color:#c8201a;flex:none}
+</style>
+<main class="w" id="main" aria-live="off"><p>Chargement du quiz…</p></main>
+
+<script src="critique-questions.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),main=$('#main'),KEY='quiz-critique-sources';
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TY={q:'QCM',v:'Vrai ou faux',c:'Étude de cas'};
+const cnt={},Q={},IDS=[];
+for(const [th,ty,p,a,e,doc] of BANK){const id=th+(cnt[th]=(cnt[th]||0)+1);IDS.push(id);
+  Q[id]={id,th,ty,p,e,doc,o:ty==='v'?['Vrai','Faux']:a,good:ty==='v'?(a?0:1):0};}
+const COURSE=Object.keys(THEMES).filter(t=>t!=='h');
+const EXN=40,EXMS=36e5;
+let st={reset:0,q:{},ex:[]},ses=null,tab='train',set={ty:'all',n:'20',th:Object.fromEntries(COURSE.map(t=>[t,1]))},neg=false,ask='',onlyKo=true;
+
+/* ---- progression : locale tout de suite, synchronisée si possible ---- */
+const num=x=>Number(x)||0;
+function merge(a,b){const r=Math.max(num(a.reset),num(b.reset)),q={},ex={};
+  for(const s of[a,b]){for(const id in s.q||{}){const x=s.q[id];if(!Q[id]||num(x.t)<=r)continue;if(!q[id]||num(x.t)>q[id].t)q[id]={r:num(x.r),w:num(x.w),s:num(x.s),t:num(x.t)}}
+    for(const e of s.ex||[])if(num(e.t)>r)ex[num(e.t)]={t:num(e.t),ok:num(e.ok),n:num(e.n),score:num(e.score)}}
+  return{reset:r,q,ex:Object.values(ex).sort((x,y)=>x.t-y.t).slice(-20)}}
+function local(){try{localStorage.setItem(KEY,JSON.stringify({st,ses,set,neg}))}catch(e){}}
+let ref=null,ready=false,busy=false,dirty=false,tm;
+function save(){local();dirty=true;clearTimeout(tm);tm=setTimeout(push,1200)}
+async function push(){if(!ref||!ready||busy||!dirty)return;busy=true;dirty=false;try{await ref.set(JSON.parse(JSON.stringify(st)))}catch(e){dirty=true}busy=false;if(dirty){clearTimeout(tm);tm=setTimeout(push,8000)}}
+async function sync(){try{const u=await window.claude?.use?.('user'),db=await window.claude?.use?.('db');if(!u||!db)return;
+  const id=await u.id();if(!id)return;ref=db.doc('data/users/'+id+'/progress');
+  ref.onSnapshot(s=>{const before=JSON.stringify(st);if(s.exists)st=merge(st,s.data());
+    if(!s.metadata?.fromCache&&!ready){ready=true;const remote=s.exists?JSON.stringify(merge({reset:0,q:{},ex:[]},s.data())):'';if(JSON.stringify(st)!==remote&&(Object.keys(st.q).length||st.reset))save()}
+    if(JSON.stringify(st)!==before){local();if(!ses)draw()}},()=>{})}catch(e){}}
+
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const inErr=id=>{const x=st.q[id];return x&&x.w>0&&x.s<2};
+const errs=()=>IDS.filter(inErr);
+function mark(id,ok){const x=st.q[id]||{r:0,w:0,s:0,t:0};st.q[id]={r:x.r+(ok?1:0),w:x.w+(ok?0:1),s:ok?x.s+1:0,t:Date.now()}}
+const order=id=>Q[id].ty==='v'?[0,1]:shuf(Q[id].o.map((_,i)=>i));
+function begin(mode,ids){ses={mode,ids,ord:ids.map(order),ans:ids.map(()=>null),flag:{},i:0,end:mode==='exam'?Date.now()+EXMS:0,neg,fin:0};ask='';if(mode==='exam')tab='exam';local();draw();scrollTo(0,0)}
+function pool(){return IDS.filter(id=>set.th[Q[id].th]&&(set.ty==='all'||Q[id].ty===set.ty))}
+function trainIds(){const p=pool(),rank=id=>inErr(id)?0:!st.q[id]?1:2;const s=shuf(p).sort((a,b)=>rank(a)-rank(b));return shuf(set.n==='all'?s:s.slice(0,+set.n))}
+function examIds(){const out=[];for(const t of COURSE)for(const y of['q','v','c'])out.push(shuf(IDS.filter(id=>Q[id].th===t&&Q[id].ty===y))[0]);
+  const rest=shuf(IDS.filter(id=>Q[id].th!=='h'&&!out.includes(id)));return shuf(out.concat(rest.slice(0,EXN-out.length)))}
+const isOk=k=>ses.ans[k]===Q[ses.ids[k]].good;
+const right=()=>ses.ids.filter((_,k)=>isOk(k)).length;
+const fr=x=>String(Math.round(x*10)/10).replace('.',',');
+function finish(){if(ses.fin)return;ses.fin=1;ask='';onlyKo=true;if(ses.mode==='exam'){ses.ids.forEach((id,k)=>mark(id,isOk(k)));const n=ses.ids.length,ok=right(),w=ses.ans.filter((a,k)=>a!==null&&!isOk(k)).length;
+  ses.score=Math.max(0,ok-(ses.neg?.25*w:0))/n*20;st.ex.push({t:Date.now(),ok,n,score:ses.score})}save();draw();scrollTo(0,0)}
+
+/* ---- vues ---- */
+function draw(){const play=ses&&!ses.fin;$('#hero').hidden=$('#nav').hidden=!!ses;
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+  main.innerHTML=play?(ses.mode==='exam'?vExam():vQ()):ses?vRes():tab==='train'?vTrain():tab==='err'?vErr():vStart();tick()}
+const pick=(k,opts)=>`<div class="pick">${opts.map(([v,l])=>`<button data-set="${k}" data-v="${v}" id="${k}-${v}" aria-pressed="${set[k]===v}">${l}</button>`).join('')}</div>`;
+function vTrain(){const n=pool().length,take=set.n==='all'?n:Math.min(n,+set.n);
+  return`<fieldset class="opts"><legend>Type de questions</legend>${pick('ty',[['all','Tout'],['q','QCM'],['v','Vrai/faux'],['c','Études de cas']])}</fieldset>
+<fieldset class="opts"><legend>Nombre</legend>${pick('n',[['10','10'],['20','20'],['all','Toutes']])}</fieldset>
+<div class="row" style="justify-content:space-between;margin-bottom:10px"><h2>Thèmes</h2><div class="pick"><button data-act="allth" id="allth">Tout cocher</button><button data-act="noth" id="noth">Tout décocher</button></div></div>
+<ul class="themes">${Object.entries(THEMES).map(([t,[a,b]])=>{const l=IDS.filter(i=>Q[i].th===t),m=l.filter(i=>st.q[i]&&!inErr(i)).length,k=l.filter(inErr).length;
+  return`<li><label><input type="checkbox" id="th-${t}" data-th="${t}" ${set.th[t]?'checked':''}><span><b>${a}</b><small>${b}</small></span><span><span class="bar"><i style="width:${m/l.length*100}%"></i><i style="width:${k/l.length*100}%"></i></span><small>${m} sur ${l.length} acquises</small></span></label></li>`}).join('')}</ul>
+<div class="start row"><button class="go" data-act="train" id="go" ${n?'':'disabled'}>${n?`Commencer (${take} question${take>1?'s':''})`:'Coche au moins un thème'}</button><span class="small">Tes erreurs et les questions jamais vues passent d'abord.</span></div>
+${Object.keys(st.q).length?(ask==='reset'?`<div class="warn"><b>Effacer toute ta progression ?</b><div class="row"><button data-act="reset2" id="reset2">Oui, effacer</button><button data-act="cancel" id="cancel">Annuler</button></div></div>`:`<p style="margin-top:20px"><button data-act="reset" id="reset">Effacer ma progression</button></p>`):''}`}
+function vErr(){const l=errs();if(!l.length)return`<h2>Aucune erreur à revoir</h2><p class="lead">Chaque question ratée arrive ici, à l'entraînement comme à l'examen blanc. Elle en sort après deux bonnes réponses de suite.</p><button class="go" data-tab="train">S'entraîner</button>`;
+  return`<h2>${l.length} question${l.length>1?'s':''} à revoir</h2><p class="lead">Une question sort de cette liste après deux bonnes réponses de suite.</p><p style="margin-bottom:20px"><button class="go" data-act="redo" id="redo">Revoir mes erreurs</button></p>
+${Object.keys(THEMES).map(t=>{const x=l.filter(i=>Q[i].th===t);return x.length?`<h3 style="margin:22px 0 8px">${THEMES[t][0]}</h3>`+x.map(i=>`<details><summary>${esc(Q[i].p)}</summary>${docu(Q[i])}<p class="okk">${esc(Q[i].o[Q[i].good])}</p><p>${esc(Q[i].e)}</p><p class="small">${st.q[i].s?'Encore 1 bonne réponse':'Encore 2 bonnes réponses'} pour la valider.</p></details>`).join(''):''}).join('')}`}
+function vStart(){const e=st.ex;return`<h2>Examen blanc : 40 questions, 60 minutes</h2><ul class="facts" style="margin-top:14px"><li>Les 11 thèmes de la synthèse sont représentés, chacun avec au moins un QCM, un vrai/faux et une étude de cas.</li><li>Tu navigues librement et tu peux marquer une question à revoir.</li><li>Les corrections détaillées s'affichent à la fin. La copie part seule quand le temps est écoulé.</li><li>Le nombre de questions est une hypothèse : le format officiel n'est pas dans la synthèse.</li></ul>
+<label class="chk"><input type="checkbox" id="neg" ${neg?'checked':''}><span>Retirer 0,25 point par mauvaise réponse</span></label><button class="go" data-act="exam" id="exam">Lancer l'examen</button>
+${e.length?`<h3 style="margin:32px 0 10px">Tes examens blancs</h3><div style="display:grid;gap:8px;max-width:640px">${[...e].reverse().map(x=>`<div class="tb"><span>${new Date(x.t).toLocaleDateString('fr-BE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</span><span class="bar"><i style="width:${x.score*5}%"></i></span><b>${fr(x.score)}</b></div>`).join('')}</div>`:''}`}
+const docu=q=>q.doc?`<div class="doc"><b>Document</b>${esc(q.doc)}</div>`:'';
+function opts(k,show){const q=Q[ses.ids[k]],a=ses.ans[k];return`<div class="ans">${ses.ord[k].map((o,j)=>{const g=show&&o===q.good,b=show&&o===a&&!g;
+  return`<button data-o="${o}" id="o${j}" class="${g?'good':b?'bad':!show&&o===a?'sel':''}" ${show?'disabled':''} ${show?'':`aria-pressed="${o===a}"`}><kbd>${j+1}</kbd><span>${esc(q.o[o])}</span>${g?'<em class="okk">Correct</em>':b?'<em class="ko">Ta réponse</em>':''}</button>`}).join('')}</div>`}
+function vQ(){const k=ses.i,q=Q[ses.ids[k]],a=ses.ans[k],d=a!==null,last=k===ses.ids.length-1;
+  return`<div class="q"><div class="top"><span>Question ${k+1} sur ${ses.ids.length}</span><button data-act="stop" id="stop">Terminer</button></div><div class="prog"><i style="width:${(k+(d?1:0))/ses.ids.length*100}%"></i></div>
+<p class="soft">${THEMES[q.th][0]} · ${TY[q.ty]}</p>${docu(q)}<h2 id="qh" tabindex="-1">${esc(q.p)}</h2>${opts(k,d)}
+${d?`<div class="why" role="status"><b class="${isOk(k)?'okk':'ko'}">${isOk(k)?'Bonne réponse':'Mauvaise réponse'}</b><p>${esc(q.e)}</p></div><button class="go" data-act="next" id="next">${last?'Voir mon résultat':'Question suivante'}</button>`:'<p class="small">Au clavier : 1 à 4 pour répondre, Entrée pour continuer.</p>'}</div>`}
+function vExam(){const k=ses.i,q=Q[ses.ids[k]],n=ses.ids.length,left=ses.ans.filter(a=>a===null).length;
+  return`<div class="q"><div class="top"><span>Question ${k+1} sur ${n}</span><span class="clock" id="clock" role="timer"></span><button data-act="hand" id="hand">Rendre</button></div>
+${ask==='hand'?`<div class="warn"><b>${left?`Il te reste ${left} question${left>1?'s':''} sans réponse.`:'Toutes les questions ont une réponse.'} Rendre ta copie ?</b><div class="row"><button class="go" data-act="hand2" id="hand2">Rendre ma copie</button><button data-act="cancel" id="cancel">Continuer l'examen</button></div></div>`:''}
+<p class="soft">${TY[q.ty]}</p>${docu(q)}<h2 id="qh" tabindex="-1">${esc(q.p)}</h2>${opts(k,false)}
+<div class="row"><button data-act="prev" id="prev" ${k?'':'disabled'}>Précédente</button><button data-act="flag" id="flag" aria-pressed="${!!ses.flag[k]}">${ses.flag[k]?'Retirer la marque':'Marquer à revoir'}</button><button class="go" data-act="fwd" id="fwd" ${k<n-1?'':'disabled'}>Suivante</button></div>
+<div class="grid" aria-label="Toutes les questions">${ses.ids.map((_,j)=>`<button data-j="${j}" id="j${j}" class="${ses.ans[j]!==null?'done':''} ${j===k?'cur':''} ${ses.flag[j]?'flag':''}" aria-label="Question ${j+1}${ses.ans[j]!==null?', répondue':''}${ses.flag[j]?', à revoir':''}">${j+1}</button>`).join('')}</div><p class="small">Fond plein : répondue. Trait rouge : à revoir.</p></div>`}
+function vRes(){const ex=ses.mode==='exam',ks=ses.ids.map((_,k)=>k).filter(k=>ex||ses.ans[k]!==null),ok=ks.filter(isOk).length,ko=ks.filter(k=>!isOk(k));
+  if(!ks.length)return`<h2>Aucune réponse donnée</h2><p class="lead">Ta progression n'a pas changé.</p><button class="go" data-act="home" id="home">Retour</button>`;
+  const by={};ks.forEach(k=>{const t=Q[ses.ids[k]].th;(by[t]=by[t]||[0,0])[1]++;if(isOk(k))by[t][0]++});
+  const show=onlyKo&&ko.length?ko:ks;
+  return`<div class="res"><div><p>${ex?'Ton examen blanc':'Ton entraînement'}</p><p class="score">${ex?`${fr(ses.score)}<small> / 20</small>`:`${ok}<small> / ${ks.length}</small>`}</p>${ex?`<p>${ok} bonnes réponses sur ${ks.length}${ses.neg?', avec points négatifs':''}.</p>`:''}<div class="row" style="margin-top:16px">${ko.length?`<button class="go" data-act="again" id="again">Refaire mes ${ko.length} erreur${ko.length>1?'s':''}</button>`:''}<button data-act="home" id="home">Accueil</button></div></div>
+<div style="display:grid;gap:8px">${Object.keys(THEMES).filter(t=>by[t]).sort((a,b)=>by[a][0]/by[a][1]-by[b][0]/by[b][1]).map(t=>`<div class="tb"><span>${THEMES[t][0]}</span><span class="bar"><i style="width:${by[t][0]/by[t][1]*100}%"></i></span><b>${by[t].join('/')}</b></div>`).join('')}</div></div>
+<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>Corrections</h2>${ko.length&&ko.length<ks.length?`<button data-act="filter" id="filter">${onlyKo?'Voir toutes les questions':'Voir mes erreurs seulement'}</button>`:''}</div>
+${show.map(k=>{const q=Q[ses.ids[k]],a=ses.ans[k],g=isOk(k);return`<details ${g?'':'open'}><summary><span class="${g?'okk':'ko'}">${g?'Juste':a===null?'Sans réponse':'Faux'}</span> · ${esc(q.p)}</summary>${docu(q)}${g||a===null?'':`<p>Ta réponse : ${esc(q.o[a])}</p>`}<p>Bonne réponse : <b>${esc(q.o[q.good])}</b></p><p>${esc(q.e)}</p><p class="small">${THEMES[q.th][0]}</p></details>`}).join('')}`}
+function tick(){const c=$('#clock');if(!ses||ses.fin||ses.mode!=='exam')return;const l=ses.end-Date.now();if(l<=0)return finish();if(c){const s=Math.ceil(l/1000);c.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');c.classList.toggle('ko',s<=300)}}
+setInterval(tick,500);
+
+/* ---- actions ---- */
+function keep(){const id=document.activeElement?.id;draw();if(id)document.getElementById(id)?.focus({preventScroll:true})}
+function go(i){ses.i=i;ask='';local();draw();scrollTo(0,0);$('#qh')?.focus({preventScroll:true})}
+function answer(o){const k=ses.i;if(ses.mode==='exam'){ses.ans[k]=ses.ans[k]===o?null:o;local();keep();return}if(ses.ans[k]!==null)return;ses.ans[k]=o;mark(ses.ids[k],isOk(k));save();draw();$('#next')?.focus({preventScroll:true});$('.why')?.scrollIntoView({block:'nearest'})}
+const ACT={train(){begin('train',trainIds())},redo(){begin('train',shuf(errs()))},exam(){begin('exam',examIds())},
+ again(){begin('train',shuf(ses.ids.filter((_,k)=>(ses.mode==='exam'||ses.ans[k]!==null)&&!isOk(k))))},
+ next(){ses.i<ses.ids.length-1?go(ses.i+1):finish()},stop(){finish()},prev(){go(ses.i-1)},fwd(){go(ses.i+1)},
+ flag(){ses.flag[ses.i]=!ses.flag[ses.i];local();keep()},hand(){ask='hand';draw();$('#hand2').focus()},hand2(){finish()},cancel(){ask='';draw()},
+ home(){ses=null;local();draw();scrollTo(0,0)},filter(){onlyKo=!onlyKo;keep()},
+ allth(){for(const t in THEMES)set.th[t]=1;local();keep()},noth(){set.th={};local();keep()},
+ reset(){ask='reset';draw();$('#cancel').focus()},reset2(){st={reset:Date.now(),q:{},ex:[]};ask='';save();draw()}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.tab){tab=d.tab;ask='';draw()}else if(d.set){set[d.set]=d.v;local();keep()}else if(d.o)answer(+d.o);else if(d.j)go(+d.j);else if(d.act)ACT[d.act]()});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.th){set.th[t.dataset.th]=t.checked?1:0;local();keep()}else if(t.id==='neg'){neg=t.checked;local()}});
+document.addEventListener('keydown',e=>{if(!ses||ses.fin||e.ctrlKey||e.metaKey||e.altKey)return;const n=+e.key;if(n>=1&&n<=4){const b=document.getElementById('o'+(n-1));if(b&&!b.disabled)b.click()}
+  else if(ses.mode==='exam'&&e.key==='ArrowRight'&&ses.i<ses.ids.length-1)go(ses.i+1);else if(ses.mode==='exam'&&e.key==='ArrowLeft'&&ses.i)go(ses.i-1);
+  else if(e.key==='Enter'&&document.activeElement?.tagName!=='BUTTON'&&$('#next')){e.preventDefault();ACT.next()}});
+
+$('#tag').textContent=`${IDS.length} questions : QCM, vrai/faux et études de cas.`;
+function start(h){let d=h&&h.st?h:null;if(!d)try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(d){st=merge(st,d.st||{});if(d.set)set=d.set;neg=!!d.neg;if(d.ses&&d.ses.ids?.every(i=>Q[i]))ses=d.ses}draw();sync()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,ses,set,neg}));hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>

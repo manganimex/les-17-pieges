@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz de philosophie</title>
+<meta name="claude:search" content="Quiz interactif en français pour réviser le cours de philosophie. On s’entraîne par philosophe ou par opération (QCM, vrai/faux, citations, associations), on passe un examen blanc chronométré avec corrections, on revoit ses erreurs et on rédige des questions ouvertes. Bandeau bleu avec un soleil et le parcours des sept verbes. Aussi : flashcards, test, révision d’examen.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Marcellus&display=swap">
+<style>
+/* Idée : la mer et le soleil grecs. Le bandeau est le parcours des sept verbes, le soleil porte la maîtrise. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1418);--ink:light-dark(#14222e,#eaf1f5);--mut:light-dark(#4d5f6d,#a3b4c0);--sea:light-dark(#0b69b7,#0a4a80);--seaink:#fff;--sun:#ffd338;--hot:light-dark(#c8321c,#ff8a70);--hotbg:light-dark(#fde9e4,#3a1a14);--ok:light-dark(#0a6b52,#6fd6b4);--okbg:light-dark(#ddf4ec,#0e3329);--line:light-dark(#cfdbe4,#2c3a45);--soft:light-dark(#eaf4fb,#17232c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,34px)}
+p{margin:0;max-width:66ch}.w{max-width:1120px;margin:auto;padding-inline:20px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;background:none;text-align:start}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.b{background:var(--sea);color:#fff;border-radius:8px;padding:10px 20px;font-weight:700}.b.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.b:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div style="background:#1b2350;font:16px/1.3 system-ui,sans-serif"><a href="./" style="display:inline-block;color:#fff;padding:12px max(16px,4vw);text-decoration:none">← Tous les cours</a></div>
+<div id="home">
+<style>
+.hero{background:var(--sea);color:var(--seaink);padding:30px 0 40px;overflow:hidden}
+.hero p{margin-top:10px;font-size:17px}
+.arc{position:relative;margin-top:22px}
+.sun{position:absolute;left:50%;top:-6px;translate:-50% 0;width:170px;height:170px;border-radius:50%;background:var(--sun);color:#14222e;display:grid;place-content:center;text-align:center;line-height:1.15;font-size:14px}
+.sun b{font:400 40px/1 Marcellus,serif;display:block;white-space:nowrap}
+.arc svg{position:absolute;inset:0;width:100%;height:100%}
+.arc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);height:290px;position:relative}
+.arc li{padding-top:var(--y);text-align:center}
+.arc button{width:100%;text-align:center;font-weight:700;font-size:15px;line-height:1.2}
+.ring{width:54px;height:54px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;background:conic-gradient(var(--sun) var(--p),#ffffff55 0);transition:scale .15s}
+.ring i{width:42px;height:42px;border-radius:50%;background:var(--sea);display:grid;place-items:center;font:400 20px Marcellus,serif}
+.arc button>span+span{background:var(--sea);display:inline-block;padding:0 5px}.arc button:hover .ring{scale:1.1}.arc small{display:block;font-weight:400;font-size:13px}
+@media(max-width:640px){.sun b{font-size:32px}.arc ol{display:block;height:auto}.arc svg{display:none}.arc li{padding:0 0 4px var(--x)}.arc button{display:flex;align-items:center;gap:12px;text-align:start;font-size:17px;width:auto}.ring{margin:0;flex:none;width:48px;height:48px}.ring i{width:38px;height:38px}.sun{left:auto;right:-44px;top:130px;translate:0 0;width:134px;height:134px;padding-right:26px}}
+</style>
+<header class="hero"><div class="w"><h1>Quiz de philosophie</h1><p>Choisis un verbe du parcours ou un philosophe : la série démarre tout de suite.</p>
+<nav class="arc" aria-label="Les sept opérations"><svg viewBox="0 0 700 290" preserveAspectRatio="none" aria-hidden="true"><path d="M50 33L150 113L250 183L350 233L450 183L550 113L650 33" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 7" vector-effect="non-scaling-stroke"/></svg><div class="sun"><span><b id="pct">0 %</b>maîtrisé</span></div><ol id="verbs"></ol></nav></div></header>
+<style>
+.set{padding:22px 0;border-bottom:1px solid var(--line)}.set .w{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}legend{float:left;font-weight:700;margin-right:6px}
+.chip{border-radius:22px;padding:8px 16px;box-shadow:inset 0 0 0 1.5px var(--line)}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+section{padding:38px 0}
+#phil{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 28px}
+#phil button{width:100%;padding:14px 0;border-top:1px solid var(--line);display:block}
+#phil b{font:400 23px/1.15 Marcellus,serif;display:block}#phil span{color:var(--mut);font-size:14px}#phil button:hover b{color:light-dark(#0b69b7,#ffd338)}
+.bar{height:6px;border-radius:3px;background:var(--soft);margin-top:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sea)}
+.sunny{background:var(--sun);color:#14222e}.sunny .w{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}.sunny p{margin:10px 0 16px}
+.sunny .b{background:#14222e;color:#fff}.sunny .b.o{background:none;color:#14222e;box-shadow:inset 0 0 0 1.5px #14222e}.row{display:flex;flex-wrap:wrap;gap:10px}
+#exs{margin:14px 0 0;padding:0;list-style:none;font-size:15px}
+#opens{list-style:none;margin:16px 0 0;padding:0}#opens button{width:100%;padding:12px 0;border-top:1px solid var(--line)}#opens button:hover{text-decoration:underline}
+footer{padding:20px 0 40px;color:var(--mut);font-size:14px}footer button{text-decoration:underline}
+@media(max-width:700px){.sunny .w{grid-template-columns:1fr}}
+</style>
+<div class="set"><div class="w"><fieldset id="types"><legend>Types</legend></fieldset><fieldset id="nums"><legend>Questions</legend></fieldset></div></div>
+<section><div class="w"><h2>Par philosophe</h2><ul id="phil"></ul></div></section>
+<section class="sunny"><div class="w"><div><h2>Examen blanc</h2><p>Pas de correction pendant l’épreuve. À la fin : note, corrections détaillées et erreurs envoyées en révision.</p><div class="row"><button class="b" id="exL">Complet, 90 min</button><button class="b o" id="exS">Court, 20 min</button></div><p style="font-size:14px">Complet : 30 questions fermées et 3 à rédiger. Court : 20 questions fermées. Format d’entraînement : celui du vrai examen n’est pas précisé dans les documents.</p><ul id="exs"></ul></div>
+<div><h2>Mes erreurs</h2><p id="errtxt"></p><button class="b" id="errgo">Revoir mes erreurs</button></div></div></section>
+<section><div class="w"><h2>Questions à rédiger</h2><p style="margin-top:8px">Rédige, puis coche les points attendus. (S) : question du syllabus.</p><ul id="opens"></ul></div></section>
+<footer><div class="w"><span id="sync">Progression gardée dans ce navigateur.</span> <button id="reset">Effacer ma progression</button></div></footer>
+</div>
+<main id="play" hidden>
+<style>
+#play{min-height:100vh}.top{background:var(--sea);color:#fff;position:sticky;top:0;z-index:2}.top .w{display:flex;gap:14px;align-items:center;padding-block:8px;max-width:820px}
+.top b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top button{padding:8px 12px;border-radius:8px;box-shadow:inset 0 0 0 1.5px #ffffff88}
+#clk{font:400 24px Marcellus,serif;font-variant-numeric:tabular-nums}.track{height:5px;background:#ffffff40}.track i{display:block;height:100%;background:var(--sun)}
+#card{max-width:820px;margin:auto;padding:30px 20px 60px}#card h2{margin:6px 0 20px;line-height:1.2}.tag{color:var(--mut);font-size:15px}
+.opt{display:flex;gap:14px;width:100%;padding:13px 16px;margin-bottom:10px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--line);align-items:center}.opt:not(:disabled):hover{background:var(--soft)}
+.opt i{font:400 18px Marcellus,serif;flex:none;width:20px;text-align:center}.opt:disabled{cursor:default}
+.sel{background:var(--soft);box-shadow:inset 0 0 0 2.5px var(--sea)}.good{background:var(--okbg);box-shadow:inset 0 0 0 2.5px var(--ok)}.bad{background:var(--hotbg);box-shadow:inset 0 0 0 2.5px var(--hot)}
+.vf{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vf .opt{justify-content:center;font-weight:700}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pairs .opt{padding:10px 14px;margin-bottom:8px;min-height:62px}.pairs em{font-style:normal;color:var(--mut);font-size:14px;display:block}.pairs .used{opacity:.5}
+.exp{margin-top:18px;padding:16px 18px;border-radius:10px;background:var(--soft)}.exp b{display:block;margin-bottom:4px}.exp small{color:var(--mut);font-size:14px}.ko{color:var(--hot)}.okc{color:var(--ok)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+textarea{width:100%;min-height:220px;font:inherit;padding:14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.pt{display:flex;gap:12px;align-items:flex-start;padding:8px 0;min-height:44px;cursor:pointer}.pt input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--sea)}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}.grid button{width:44px;text-align:center;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--line)}.grid .an{background:var(--soft);font-weight:700}.grid [aria-current]{box-shadow:inset 0 0 0 2.5px var(--sea)}
+.score{font:400 clamp(60px,14vw,104px)/1 Marcellus,serif}.cor{border-top:1px solid var(--line);padding:18px 0}.cor h3{margin:2px 0 8px;font-size:17px;line-height:1.35}.cor p+p{margin-top:4px}
+@media(max-width:520px){.pairs{gap:8px}.pairs .opt{padding:9px 10px;font-size:15px}}
+</style>
+<div class="top"><div class="w"><b id="ttl"></b><span id="clk" role="timer"></span><button id="quit">Quitter</button></div><div class="track"><i id="trk"></i></div></div>
+<div id="card" tabindex="-1" style="outline:0;box-shadow:none"></div></main>
+<script src="philosophie-questions.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const VERBS=[['eluc','Élucider',6,0],['lib','Libérer',86,20],['conn','Se connaître',156,44],['trans','Transmettre',206,56],['pros','Prospecter',156,44],['sens','Transformer',86,20],['joie','Réjouir',6,0]];
+const PHIL=[['soc','Socrate','Maïeutique, connais-toi toi-même'],['pla','Platon','Caverne, idées, Banquet'],['ari','Aristote','Syllogisme, juste milieu, cité'],['des','Descartes','Doute, cogito, morceau de cire'],['pas','Pascal','Roseau, divertissement, pari'],['kan','Kant','Phénomène, devoir, Lumières'],['sch','Schopenhauer','Volonté, pessimisme'],['nie','Nietzsche','Puissance, ressentiment, surhomme'],['ber','Bergson','Durée, intuition, supplément d’âme'],['are','Hannah Arendt','Banalité du mal, vita activa'],['phi','La philosophie','Domaines, sept opérations']];
+const TY={q:'QCM',v:'Vrai ou faux',c:'Qui a dit ?',m:'Associations'},NAME=Object.fromEntries([...PHIL,...VERBS].map(x=>[x[0],x[1]]));
+const ALL={};for(const g in BANK)BANK[g].forEach((x,i)=>ALL[g+(i+1)]={id:g+(i+1),g,ty:x[0],th:x[1],q:x[2],a:x[3],e:x[4],p:x[5]});
+const IDS=Object.keys(ALL),KEY='quiz-philo-chabot-v1';
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* progression : q[id]={n,l,w,t} vues, dernière juste, reste à revoir, date */
+let P={q:{},ex:[],r:0},S=null,types=new Set('qvcm'),num=10,cloud=null,saveT=0;
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.q)P=d}catch{}
+function merge(a,b){const r=Math.max(a.r||0,b.r||0),q={};for(const s of[a,b])for(const k in s.q||{}){const x=s.q[k];if(x.t>r&&(!q[k]||x.t>q[k].t))q[k]=x}
+const ex=[...new Map([...(a.ex||[]),...(b.ex||[])].filter(x=>x.t>r).map(x=>[x.t,x])).values()].sort((x,y)=>y.t-x.t).slice(0,20);return{q,ex,r}}
+const same=(a,b)=>{const f=x=>JSON.stringify([Object.keys(x.q).sort().map(k=>[k,x.q[k].t]),x.ex.map(e=>e.t),x.r]);return f(a)===f(b)};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}clearTimeout(saveT);saveT=setTimeout(push,1500)}
+let busy=false,again=false;
+async function push(){if(!cloud)return;if(busy){again=true;return}busy=true;
+ try{const s=await cloud.get(),d=s.exists?JSON.parse(s.data().json||'{"q":{},"ex":[],"r":0}'):{q:{},ex:[],r:0},m=merge(P,d);P=m;try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}
+ if(!same(m,d)&&!s.metadata?.fromCache)await cloud.set({json:JSON.stringify(m)});$('sync').textContent='Progression synchronisée avec ton compte Claude.'}catch{}
+ busy=false;if(again){again=false;push()}if(!S)home()}
+(async()=>{try{const[db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;cloud=db.doc('data/users/'+id+'/philo');push()}catch{}})();
+function mark(id,ok){const o=P.q[id]||{n:0,w:0};P.q[id]={n:o.n+1,l:ok?1:0,w:ok?Math.max(0,o.w-1):2,t:Date.now()}}
+const mast=ids=>ids.length?ids.filter(i=>P.q[i]?.l).length/ids.length:0,errs=()=>IDS.filter(i=>P.q[i]?.w>0);
+const byG=g=>IDS.filter(i=>ALL[i].g===g),byT=t=>IDS.filter(i=>ALL[i].th===t);
+
+function home(){
+ $('home').hidden=false;$('play').hidden=true;
+ $('pct').textContent=Math.round(mast(IDS)*100)+' %';
+ $('verbs').innerHTML=VERBS.map(([k,n,y,x],i)=>`<li style="--y:${y}px;--x:${x}px"><button data-t="${k}"><span class="ring" style="--p:${mast(byT(k))*100}%"><i>${i+1}</i></span><span>${n}<small>${byT(k).length} questions</small></span></button></li>`).join('');
+ $('types').innerHTML='<legend>Types</legend>'+Object.entries(TY).map(([k,n])=>`<button class="chip" data-ty="${k}" aria-pressed="${types.has(k)}">${n}</button>`).join('');
+ $('nums').innerHTML='<legend>Questions</legend>'+[[10,'10'],[20,'20'],[999,'Toutes']].map(([k,n])=>`<button class="chip" data-n="${k}" aria-pressed="${num===k}">${n}</button>`).join('');
+ $('phil').innerHTML=PHIL.map(([k,n,d])=>{const m=byG(k),p=mast(m);return`<li><button data-g="${k}"><b>${n}</b><span>${d}</span><div class="bar"><i style="width:${p*100}%"></i></div><span>${Math.round(p*m.length)} sur ${m.length} maîtrisées</span></button></li>`}).join('');
+ const e=errs().length;$('errtxt').textContent=e?`${e} question${e>1?'s':''} à revoir. Une question disparaît de la liste après deux bonnes réponses.`:'Aucune erreur en attente. Les questions ratées arriveront ici, et repartiront après deux bonnes réponses.';$('errgo').disabled=!e;
+ $('exs').innerHTML=P.ex.slice(0,3).map(x=>`<li>${new Date(x.t).toLocaleDateString('fr-BE',{day:'numeric',month:'long'})}, ${x.k==='L'?'complet':'court'} : <b>${String(x.s).replace('.',',')}/20</b></li>`).join('');
+ $('opens').innerHTML=OPEN.map((o,i)=>`<li><button data-o="${i}">${esc(o[1])}</button></li>`).join('');
+}
+const item=id=>{const x=ALL[id];return{id,o:x.ty==='v'?[1,0]:shuf(x.a.map((_,i)=>i))}};
+function start(title,ids,o={}){
+ if(!o.all)ids=ids.filter(i=>types.has(ALL[i].ty));
+ if(!ids.length){title+=' : aucun type coché';ids=[]}
+ /* d'abord les erreurs et les questions jamais vues */
+ const rank=i=>P.q[i]?.w?0:!P.q[i]?1:2;ids=o.keep?ids:shuf(ids).sort((a,b)=>rank(a)-rank(b)).slice(0,o.n||num);
+ S={m:'train',title,it:(o.keep?ids:shuf(ids)).map(item),i:0,ans:[],done:[]};draw();scrollTo(0,0)}
+function exam(k){
+ const n=k==='L'?30:20,gs=shuf(Object.keys(BANK)),pool=Object.fromEntries(gs.map(g=>[g,shuf(byG(g))])),ids=[];
+ while(ids.length<n)for(const g of gs)if(ids.length<n&&pool[g].length)ids.push(pool[g].pop());
+ S={m:'exam',k,title:'Examen blanc',it:shuf(ids).map(item),op:k==='L'?[shuf([0,1,2,3,4,5,6,7,8])[0],...shuf([9,10,11,12,13,14]).slice(0,2)]:[],i:0,ans:[],done:[],txt:{},pts:{},end:Date.now()+(k==='L'?90:20)*6e4};draw();scrollTo(0,0)}
+function right(it,a){const x=ALL[it.id];if(a==null)return false;if(x.ty==='v')return(a===1)===x.a;if(x.ty==='m')return x.a.every((_,i)=>a[i]===i);return a===0}
+const answered=(it,a)=>a!=null&&(ALL[it.id].ty!=='m'||ALL[it.id].a.every((_,i)=>a[i]!=null));
+let left=0,armed=false;
+function draw(focus){
+ $('home').hidden=true;$('play').hidden=false;armed=false;$('quit').textContent='Quitter';
+ const T=S.it.length+(S.op?.length||0);$('ttl').textContent=S.title;tick();
+ $('trk').style.width=(S.fin?100:T?(S.i+(S.done[S.i]?1:0))/T*100:0)+'%';
+ if(S.m==='open')return drawOpen();if(S.fin)return drawEnd();
+ if(!T){$('card').innerHTML='<h2>Rien à afficher</h2><p>Coche au moins un type de question sur l’accueil, ou choisis une autre série.</p><div class="act"><button class="b" data-a="home">Retour à l’accueil</button></div>';return}
+ const ex=S.m==='exam',opn=S.i>=S.it.length;let h='';
+ if(opn){const j=S.i-S.it.length,o=OPEN[S.op[j]];h=`<p class="tag">Question à rédiger ${j+1} sur ${S.op.length}</p><h2>${esc(o[1])}</h2><textarea id="tx" aria-label="Ta réponse">${esc(S.txt[j]||'')}</textarea>`}
+ else{const it=S.it[S.i],x=ALL[it.id],a=S.ans[S.i],d=S.done[S.i];
+  h=`<p class="tag">${S.i+1} sur ${T} · ${TY[x.ty]} · ${NAME[x.g]}</p><h2>${esc(x.q)}</h2>`;
+  if(x.ty==='m'){const v=a||[];h+=`<div class="pairs"><div>${x.a.map((p,i)=>`<button class="opt ${d?(v[i]===i?'good':'bad'):i===left?'sel':''}" data-l="${i}" ${d?'disabled':''}><span>${esc(p[0])}<em>${v[i]!=null?esc(x.a[v[i]][1]):i===left&&!d?'choisis à droite':'…'}</em></span></button>`).join('')}</div><div>${d?x.a.map(p=>`<div class="opt"><span>${esc(p[1])}<em>${esc(p[0])}</em></span></div>`).join(''):it.o.map(i=>`<button class="opt ${v.includes(i)?'used':''}" data-r="${i}">${esc(x.a[i][1])}</button>`).join('')}</div></div>`}
+  else{const lab=x.ty==='v'?{1:'Vrai',0:'Faux'}:x.a,gd=x.ty==='v'?(x.a?1:0):0;
+   h+=`<div class="${x.ty==='v'?'vf':''}">${it.o.map((i,n)=>`<button class="opt ${d?(i===gd?'good':i===a?'bad':''):i===a?'sel':''}" data-c="${i}" ${d?'disabled':''}>${x.ty==='v'?'':`<i>${'ABCD'[n]}</i>`}<span>${esc(lab[i])}</span></button>`).join('')}</div>`}
+  if(d)h+=expl(x,right(it,a))}
+ if(ex)h+=`<div class="act"><button class="b o" data-a="prev" ${S.i?'':'disabled'}>Précédente</button><button class="b" data-a="next" ${S.i<T-1?'':'disabled'}>Suivante</button><button class="b o" data-a="end">Rendre ma copie</button></div><div class="grid" aria-label="Aller à une question">${Array.from({length:T},(_,i)=>`<button data-j="${i}" class="${i<S.it.length?answered(S.it[i],S.ans[i])?'an':'':S.txt[i-S.it.length]?.trim()?'an':''}" ${i===S.i?'aria-current="true"':''}>${i+1}</button>`).join('')}</div>`;
+ else h+=`<div class="act">${S.done[S.i]?`<button class="b" id="go" data-a="next">${S.i<T-1?'Question suivante':'Voir le résultat'}</button>`:ALL[S.it[S.i].id].ty==='m'?`<button class="b" data-a="check" ${answered(S.it[S.i],S.ans[S.i])?'':'disabled'}>Vérifier</button>`:''}</div>`;
+ $('card').innerHTML=h;if(focus)$('go')?.focus({preventScroll:true})}
+const src=p=>p?`<small>Syllabus, p. ${p}</small>`:'<small>Livre « Les Sept Stades de la philosophie »</small>';
+const expl=(x,ok)=>`<div class="exp"><b class="${ok?'okc':'ko'}">${ok?'Juste':'À revoir'}${x.ty==='v'?' : c’est '+(x.a?'vrai':'faux'):''}</b><p>${esc(x.e)}</p>${src(x.p)}</div>`;
+const say=(x,a)=>a==null?'pas de réponse':x.ty==='v'?(a?'vrai':'faux'):x.ty==='m'?x.a.map((p,i)=>p[0]+' → '+(a[i]==null?'…':x.a[a[i]][1])).join(' ; '):x.a[a];
+const sol=x=>x.ty==='v'?(x.a?'vrai':'faux'):x.ty==='m'?x.a.map(p=>p.join(' → ')).join(' ; '):x.a[0];
+function finish(){S.fin=1;if(S.m==='exam'){S.it.forEach((it,i)=>mark(it.id,right(it,S.ans[i])));S.t=Date.now();note()}draw();scrollTo(0,0)}
+function calc(){const ok=S.it.filter((it,i)=>right(it,S.ans[i])).length;if(!S.op?.length)return{ok,s:ok/S.it.length*20};let g=0,t=0;S.op.forEach((o,j)=>{t+=OPEN[o][2].length;g+=(S.pts[j]||[]).filter(Boolean).length});return{ok,g,t,s:ok/S.it.length*12+g/t*8}}
+function note(){const s=Math.round(calc().s*2)/2,e=P.ex.find(x=>x.t===S.t);if(e)e.s=s;else P.ex.unshift({t:S.t,k:S.k,s});save()}
+const checks=(o,j,v)=>o[2].map((p,i)=>`<label class="pt"><input type="checkbox" data-p="${j}-${i}" ${v?.[i]?'checked':''}><span>${esc(p)}</span></label>`).join('');
+function drawEnd(){const c=calc(),n=S.it.length,ex=S.m==='exam',bad=S.it.filter((it,i)=>!right(it,S.ans[i]));
+ $('card').innerHTML=`<p class="score" id="sc"></p><p id="sct" style="margin-top:10px"></p><div class="act">${bad.length?'<button class="b" data-a="redo">Refaire mes erreurs</button>':''}<button class="b ${bad.length?'o':''}" data-a="home">Retour à l’accueil</button></div>
+ ${S.op?.length?`<h2 style="margin-top:36px">Tes réponses rédigées</h2><p>Relis-toi et coche honnêtement ce que ta réponse contient : la note s’ajuste.</p>`+S.op.map((o,j)=>`<div class="cor"><h3>${esc(OPEN[o][1])}</h3><p style="white-space:pre-wrap">${esc(S.txt[j]?.trim()||'Pas de réponse.')}</p><div class="exp">${checks(OPEN[o],j,S.pts[j])}${src(OPEN[o][3])}</div></div>`).join(''):''}
+ <h2 style="margin-top:36px">Corrections</h2>`+S.it.map((it,i)=>[it,i,right(it,S.ans[i])]).sort((a,b)=>a[2]-b[2]).map(([it,i,ok])=>{const x=ALL[it.id];return`<div class="cor"><span class="tag">${NAME[x.g]} · <span class="${ok?'okc':'ko'}">${ok?'juste':'faux'}</span></span><h3>${esc(x.q)}</h3>${ok?'':`<p>Ta réponse : ${esc(say(x,S.ans[i]))}</p>`}<p><b>Bonne réponse : ${esc(sol(x))}</b></p><p>${esc(x.e)}</p><p class="tag">${src(x.p)}</p></div>`}).join('');sc()}
+function sc(){const c=calc(),n=S.it.length,ex=S.m==='exam';$('sc').textContent=ex?String(Math.round(c.s*2)/2).replace('.',',')+'/20':`${c.ok}/${n}`;
+ $('sct').textContent=ex?`${c.ok} bonnes réponses sur ${n}${c.t?` (12 points) et ${c.g} points attendus sur ${c.t} à l’écrit (8 points). La partie écrite est à cocher ci-dessous.`:'.'}`:c.ok===n?'Sans faute.':'Les questions ratées sont dans « Mes erreurs ».'}
+function drawOpen(){const o=OPEN[S.o];$('trk').style.width=S.show?'100%':'0';$('card').innerHTML=`<p class="tag">Question à rédiger</p><h2>${esc(o[1])}</h2><textarea id="tx" aria-label="Ta réponse" placeholder="Définis, argumente avec un exemple du cours, nuance, conclus.">${esc(S.txt[0]||'')}</textarea>${S.show?`<div class="exp"><b>Points attendus</b>${checks(o,0,S.pts[0])}${src(o[3])}</div>`:''}<div class="act">${S.show?'':'<button class="b" data-a="show">Voir les points attendus</button>'}<button class="b o" data-a="nexto">Question suivante</button></div>`}
+function tick(){if(S?.m!=='exam'||S.fin){$('clk').textContent='';return}const s=Math.max(0,Math.round((S.end-Date.now())/1e3));$('clk').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0');if(!s)finish()}
+setInterval(()=>S&&tick(),1e3);
+function check(){const it=S.it[S.i];S.done[S.i]=1;mark(it.id,right(it,S.ans[S.i]));save();draw(1)}
+function go(i){S.i=i;left=Math.max(0,ALL[S.it[i]?.id]?.ty==='m'?ALL[S.it[i].id].a.findIndex((_,k)=>S.ans[i]?.[k]==null):0);draw();scrollTo(0,0)}
+function leave(){S=null;home();scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.t)start(NAME[d.t],byT(d.t));else if(d.g)start(NAME[d.g],byG(d.g));
+ else if(d.ty){types.has(d.ty)?types.size>1&&types.delete(d.ty):types.add(d.ty);home();document.querySelector(`[data-ty=${d.ty}]`).focus()}
+ else if(d.n){num=+d.n;home();document.querySelector(`[data-n="${num}"]`).focus()}
+ else if(d.o){S={m:'open',o:+d.o,title:'Rédaction',it:[],done:[],ans:[],i:0,txt:{},pts:{}};draw();scrollTo(0,0)}
+ else if(d.c){S.ans[S.i]=+d.c;S.m==='exam'?draw():check()}
+ else if(d.l){left=+d.l;const v=[...(S.ans[S.i]||[])];v[left]=null;S.ans[S.i]=v;draw()}
+ else if(d.r){const v=[...(S.ans[S.i]||[])],r=+d.r,x=ALL[S.it[S.i].id];for(let k=0;k<x.a.length;k++)if(v[k]===r)v[k]=null;v[left]=r;S.ans[S.i]=v;const nx=x.a.findIndex((_,k)=>v[k]==null);left=nx;draw()}
+ else if(d.j)go(+d.j);
+ else if(d.a==='check')check();else if(d.a==='prev')go(S.i-1);else if(d.a==='next')S.i<S.it.length+(S.op?.length||0)-1?go(S.i+1):finish();
+ else if(d.a==='end'){if(armed)finish();else{armed=true;const r=S.it.filter((it,i)=>!answered(it,S.ans[i])).length+S.op.filter((_,j)=>!S.txt[j]?.trim()).length;b.textContent=r?`${r} sans réponse : rendre quand même ?`:'Confirmer et rendre'}}
+ else if(d.a==='home')leave();
+ else if(d.a==='redo')start('Mes erreurs',S.it.filter((it,i)=>!right(it,S.ans[i])).map(x=>x.id),{all:1,keep:1});
+ else if(d.a==='show'){S.show=1;draw()}else if(d.a==='nexto'){S={...S,o:(S.o+1)%OPEN.length,txt:{},pts:{},show:0};draw();scrollTo(0,0)}
+ else if(b.id==='exL')exam('L');else if(b.id==='exS')exam('S');else if(b.id==='errgo')start('Mes erreurs',errs(),{all:1,n:20});
+ else if(b.id==='quit'){if(S.m!=='exam'||S.fin||armed)leave();else{armed=true;b.textContent='Abandonner l’examen ?'}}
+ else if(b.id==='reset'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmer : tout effacer'}else{P={q:{},ex:[],r:Date.now()};delete b.dataset.ok;b.textContent='Effacer ma progression';save();home()}}
+ if(S&&document.activeElement===document.body)$('card').focus({preventScroll:true});
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='tx')S.txt[S.m==='open'?0:S.i-S.it.length]=t.value;
+ if(t.dataset.p){const[j,i]=t.dataset.p.split('-').map(Number);(S.pts[j]||=[])[i]=t.checked;if(S.m==='exam'){sc();note()}}});
+document.addEventListener('keydown',e=>{if(!S||S.fin||S.m==='open'||e.target.tagName==='TEXTAREA'||e.ctrlKey||e.metaKey||e.altKey)return;const n='1234'.indexOf(e.key);if(n>=0)document.querySelectorAll('#card [data-c]:not(:disabled)')[n]?.click()});
+/* garde la série en cours si la page est mise à jour */
+const boot=d=>{if(d?.S&&d.S.it.every(x=>ALL[x.id])){S=d.S;draw()}else home()};
+window.claude?.hot?.snapshot(()=>({S}));
+home();if(window.claude?.hot?.ready)window.claude.hot.ready(d=>{if(!S)boot(d)});else boot(window.claude?.hot?.data);
+}
+</script></body></html>
