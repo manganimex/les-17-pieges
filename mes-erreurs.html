@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mes erreurs</title>
+<meta name="description" content="Toutes les questions ratées dans les quiz du site, rangées par cours, avec la bonne réponse.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"><link rel="stylesheet" href="plus.css">
+<style>.er{border-top:1.5px solid var(--line);max-width:74ch}.er summary{font-weight:400;padding:13px 0}.er p{padding:0 0 8px 18px}.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:30px 0 10px}</style></head><body>
+<div class="back"><a href="./">← Tous les cours</a></div><header style="--c:#1b2350"><div class="w"><h1>Mes erreurs</h1><p>Tout ce que tu as raté dans les quiz, rangé par cours.</p><nav id="tabs" aria-label="Cours"></nav></div></header>
+<main class="w" id="m" style="--c:#1b2350"></main><footer class="w">Tes réponses restent dans ce navigateur : sur un autre appareil, cette page sera vide.</footer>
+<script src="erreurs-banque.js"></script><script>
+{
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';').replace(/ ([?:;!»])/g,'\u00a0$1');
+const C={code:'Code, images et son',histoire:'Histoire',francais:'Expression écrite',philo:'Philosophie',medias:'Médias',critique:'Critique des sources'};
+const KZ={code:'code',hist:'histoire',fr:'francais',philo:'philo',med:'medias',crit:'critique'},ks=(o,f)=>Object.keys(o||{}).filter(k=>f(o[k],k));
+// [cours, nom, page, clé de sauvegarde, comment trouver les erreurs]
+const SRC=[['code','Quiz Code p5.js','code-quiz.html','quiz-p5-v1',d=>ks(d.res,x=>x===0)],
+['code','QCM blanc Image','image-quiz.html','qcm-image-v1',d=>d.done?(d.ids||[]).filter(i=>i<100&&d.a[i]!==undefined&&d.a[i]!==0):[]],
+['code','Cartes Image','image-plus.html','plus-image',d=>ks(d.q,x=>x.e)],
+['histoire','Quiz d\'Histoire','histoire-quiz.html','hist-stats',d=>ks(d,(x,k)=>'qvda'.includes(k[0])&&!x[1])],
+['philo','Quiz de philosophie','philosophie-quiz.html','quiz-philo-chabot-v1',d=>ks(d.q,x=>x.w>0)],
+['philo','Réponses en 1 ou 2 mots','philosophie-plus.html','plus-philo',d=>ks(d.q,x=>x.e)],
+['medias','Quiz Médias','medias-quiz.html','quiz-intro-medias',d=>ks(d.s,x=>x.e>0)],
+['medias','Dates et censure','medias-plus.html','plus-medias',d=>ks(d.q,x=>x.e)],
+['critique','Quiz Critique des sources','critique-quiz.html','quiz-critique-sources',d=>ks(d.st?.q,x=>x.w>0&&x.s<2)],
+['critique','Cartes Critique','critique-plus.html','plus-critique',d=>ks(d.q,x=>x.e)],
+['francais','Dictées : règles ratées la dernière fois','francais.html','dictee17',d=>{const l={};(d.hist||[]).forEach(h=>{(h.seen||[]).forEach(k=>l[k]=0);(h.bad||[]).forEach(k=>l[k]=1)});return ks(l,x=>x)}]];
+const Z=get('zero-v1')?.m||{},L=SRC.map(([c,n,h,k,f])=>{let i=[];try{const d=get(k);if(d)i=f(d)}catch{}const b=BANQUE[h];return{c,n,h:h==='francais.html'?h+'#dictee':h,i:i.filter(x=>b[x]).map(x=>b[x])}});
+for(const k in KZ)L.push({c:KZ[k],n:'Partir de zéro',h:'partir-de-zero.html',i:Object.keys(Z).filter(x=>x.startsWith(k+'|')&&BANQUE['partir-de-zero.html'][x]).map(x=>BANQUE['partir-de-zero.html'][x])});
+const nb=c=>L.filter(s=>s.c===c).reduce((a,s)=>a+s.i.length,0);
+function go(){const h=location.hash.slice(1),cur=C[h]?h:Object.keys(C).find(nb)||'code';
+ document.getElementById('tabs').innerHTML=Object.keys(C).map(c=>`<a href="#${c}" ${c===cur?'aria-current="page"':''}>${C[c]} (${nb(c)})</a>`).join('');
+ const S=L.filter(s=>s.c===cur&&s.i.length);
+ document.getElementById('m').innerHTML=S.length?`<p class="lead">Essaie de répondre avant d'ouvrir. Une erreur disparaît quand tu réussis la question dans son quiz.</p>`+S.map(s=>`<div class="hd"><h2>${esc(s.n)} : ${s.i.length}</h2><a class="btn" href="${s.h}">Refaire</a></div>${s.i.map(x=>x[1]?`<details class="er"><summary>${esc(x[0])}</summary><p><b class="ok">${esc(x[1])}</b></p>${x[2]?`<p>${esc(x[2])}</p>`:''}</details>`:`<p class="er" style="padding:12px 0">${esc(x[0])}</p>`).join('')}`).join(''):`<h2>Aucune erreur ici</h2><p class="lead" style="margin-top:8px">Soit tu as tout réussi, soit tu n'as pas encore fait les quiz de ce cours sur cet appareil.</p><a class="btn go" href="./">Choisir un quiz</a>`}
+addEventListener('hashchange',go);go();
+}
+</script></body></html>
