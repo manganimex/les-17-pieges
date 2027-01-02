@@ -1,0 +1,32 @@
+/* Liste des vidéos du site. Une ligne = [identifiant, titre, durée en secondes, [[début en secondes, partie], ...]].
+   AJOUTER UNE VIDÉO (par exemple depuis un autre chat) :
+   1. Convertir : sh encoder.sh source.mp4 philo-01   (videos/encoder.sh ; il faut ffmpeg). Il découpe la vidéo en morceaux de 1 Mo environ.
+   2. Envoyer tous les fichiers philo-01* dans le dossier videos/ du dépôt.
+   3. Ajouter ici la matière si elle manque, puis une ligne pour la vidéo, dans l'ordre des chapitres.
+   4. Mettre à jour la phrase du bandeau « Vidéos pas à pas » dans index.html.
+   Identifiants : code-01, image-01, philo-01, histoire-01, francais-01, medias-01, critique-01, son-01. */
+const VIDEOS=[
+{id:"code",n:"Code",c:"#5b1fb0",v:[
+["code-01","La grille",779,[[0,"Introduction"],[16,"Une feuille de pixels"],[55,"x et y"],[177,"Le cercle"],[286,"Le carré et le rectangle"],[423,"Les autres formes"],[488,"L'ordre de dessin"],[531,"width et height"],[581,"Bouger sur la grille"],[627,"Lire un dessin complet"],[747,"6 réflexes à garder"],[767,"À toi de jouer"]]],
+["code-02","setup() et draw()",584,[[0,"Introduction"],[15,"Deux blocs"],[51,"setup() : une fois"],[97,"draw() : en boucle"],[151,"Faire bouger une forme"],[238,"Où mettre background() ?"],[317,"Où mettre let ?"],[373,"L'ordre des lignes"],[426,"Contrôler la vitesse"],[476,"Lire un sketch complet"],[545,"6 réflexes à garder"],[570,"À toi de jouer"]]],
+["code-03","Les couleurs",648,[[0,"Introduction"],[17,"Trois lumières"],[84,"Les mélanges"],[170,"Combien de nombres ?"],[252,"L'opacité"],[317,"Intérieur, contour, fond"],[365,"Les réglages restent"],[411,"Le mode HSB"],[518,"Lire un code en couleurs"],[603,"6 réflexes à garder"],[635,"À toi de jouer"]]],
+["code-04","Les variables",596,[[0,"Introduction"],[17,"Une boîte"],[90,"Que peut-on ranger ?"],[151,"Bien choisir le nom"],[206,"Le signe ="],[266,"Les calculs"],[335,"Une copie, pas un lien"],[387,"Globale ou locale ?"],[476,"La méthode du tableau"],[560,"6 réflexes à garder"],[585,"À toi de jouer"]]],
+["code-05","Les conditions",602,[[0,"Introduction"],[13,"Poser une question"],[48,"Comparer"],[106,"= ou === ?"],[160,"if et else"],[189,"else if"],[245,"Des if séparés"],[309,"Un if dans un if"],[357,"ET, OU"],[458,"Deux exemples classiques"],[563,"6 réflexes à garder"],[588,"À toi de jouer"]]],
+["code-06","Les boucles",560,[[0,"Introduction"],[16,"Pourquoi une boucle ?"],[40,"Les trois parties"],[111,"Compter les tours"],[188,"Zéro tour, ou infini"],[255,"Se servir de i"],[331,"Ajouter petit à petit"],[389,"Une boucle dans une boucle"],[442,"for ou draw() ?"],[521,"6 réflexes à garder"],[547,"À toi de jouer"]]],
+["code-07","Les tableaux",474,[[0,"Introduction"],[16,"Une rangée de boîtes"],[45,"On compte à partir de 0"],[100,"La place ou la valeur ?"],[151,"La longueur"],[200,"Modifier, ajouter"],[247,"Avec une boucle"],[306,"La question type"],[368,"Derniers pièges"],[438,"6 réflexes à garder"],[460,"À toi de jouer"]]],
+["code-08","Les fonctions",550,[[0,"Introduction"],[15,"Une action avec un nom"],[66,"Les paramètres"],[119,"Créer la sienne"],[171,"Définir, puis appeler"],[231,"Ses propres paramètres"],[300,"La question type"],[382,"Qui appelle quoi ?"],[439,"Derniers pièges"],[514,"6 réflexes à garder"],[536,"À toi de jouer"]]],
+["code-09","Souris, clavier, hasard et map()",581,[[0,"Introduction"],[14,"Suivre la souris"],[69,"Pendant, ou une fois ?"],[132,"Le clavier"],[184,"Le plein écran"],[248,"random()"],[335,"Le hasard dans draw()"],[397,"noise()"],[454,"map()"],[547,"6 réflexes à garder"],[568,"À toi de jouer"]]],
+["code-10","Résumé : le code en 10 minutes",598,[[0,"Intro"],[18,"La grille"],[68,"setup() et draw()"],[116,"Les couleurs"],[172,"Les variables"],[224,"Les conditions"],[284,"Les boucles"],[335,"Les tableaux"],[382,"Les fonctions"],[485,"Souris et clavier"],[515,"Le hasard et les échelles"],[565,"Les réflexes à garder"],[586,"À toi de jouer"]]]
+]},
+{id:"image",n:"Image",c:"#5b1fb0",v:[
+["image-01","Le signe",423,[[0,"Introduction"],[16,"C'est quoi, un signe ?"],[47,"Signifiant et signifié"],[105,"Le référent"],[183,"Combien de sens ?"],[270,"Poly ou pan ?"],[318,"Exemple complet"],[390,"6 mots à garder"],[410,"À toi de jouer"]]],
+["image-02","Lire une image",456,[[0,"Introduction"],[16,"Décrire ou interpréter ?"],[37,"La dénotation"],[85,"La connotation"],[150,"Panofsky : trois niveaux"],[230,"Un tableau, trois niveaux"],[294,"À l'insu de l'auteur"],[353,"Derniers pièges"],[422,"6 réflexes à garder"],[444,"À toi de jouer"]]],
+["image-03","Iconicité et variables visuelles",467,[[0,"Introduction"],[20,"L'iconicité"],[64,"L'échelle de Moles"],[116,"Simplifier une image"],[174,"Les 7 variables de Bertin"],[263,"Quelle variable choisir ?"],[316,"Sur une carte"],[383,"Derniers pièges"],[432,"6 réflexes à garder"],[454,"À toi de jouer"]]],
+["image-04","La Gestalt",398,[[0,"Introduction"],[16,"L'ensemble d'abord"],[55,"La proximité"],[105,"La similarité"],[151,"La fermeture"],[208,"La continuité"],[255,"Figure et fond"],[300,"Lequel choisir ?"],[366,"6 réflexes à garder"],[385,"À toi de jouer"]]],
+["image-05","Composition, cadrage et couleur",455,[[0,"Introduction"],[16,"La composition"],[65,"Le trajet du regard"],[110,"Le cadrage"],[156,"Plongée, contre-plongée"],[232,"Les complémentaires"],[280,"Le contraste simultané"],[341,"Quatre noms à retenir"],[415,"6 réflexes à garder"],[440,"À toi de jouer"]]],
+["image-06","Mots et images",409,[[0,"Introduction"],[18,"Trois rapports possibles"],[38,"La redondance"],[81,"La complémentarité"],[133,"La discordance"],[197,"Les mots de la marque"],[276,"Une marque complète"],[325,"Lequel choisir ?"],[372,"6 réflexes à garder"],[394,"À toi de jouer"]]],
+["image-07","Les figures de rhétorique",416,[[0,"Introduction"],[16,"Dire autrement"],[41,"La métaphore"],[82,"Métonymie et synecdoque"],[166,"Hyperbole et litote"],[239,"L'oxymore"],[288,"Sur une affiche"],[333,"Comment choisir ?"],[380,"6 figures à garder"],[402,"À toi de jouer"]]],
+["image-08","Artistes et mouvements",482,[[0,"Introduction"],[19,"Malévitch"],[71,"Rodtchenko"],[121,"Ne les confonds pas"],[165,"Magritte"],[215,"Le Bauhaus"],[292,"Les professeurs"],[378,"Tous les noms"],[442,"6 réflexes à garder"],[468,"À toi de jouer"]]],
+["image-09","La croix d'analyse",506,[[0,"Introduction"],[21,"Les cinq axes"],[65,"1. Information"],[117,"2. Description"],[170,"3. Perception"],[235,"4. Signification"],[308,"5. Conclusion"],[356,"L'analyse rédigée"],[470,"6 réflexes à garder"],[492,"À toi de jouer"]]]
+]},
+];

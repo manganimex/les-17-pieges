@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vidéos pas à pas</title>
+<meta name="description" content="Les vidéos de révision, rangées par cours et par chapitre.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"><link rel="stylesheet" href="plus.css">
+<style>
+.vid{display:grid;gap:26px}@media(min-width:900px){.vid{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:start}}main.w,header .w{max-width:1180px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#14100f;border-radius:12px}.ti{margin:14px 0 4px}.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.parts button{font-weight:400;font-size:15.5px;min-height:40px;padding:5px 12px;border-color:var(--line)}.parts [aria-current]{background:var(--c);border-color:var(--c);color:#fff}.parts b{font-variant-numeric:tabular-nums;margin-right:6px}
+.ch{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}.ch button{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border:0;border-bottom:1.5px solid var(--line);border-radius:0;padding:11px 10px;font-weight:400}.ch button:hover{background:var(--soft)}.ch [aria-current]{background:var(--c);color:#fff;font-weight:700}.ch i{font-style:normal;font-weight:700;text-align:center}.ch small{font-size:15px;opacity:.85;font-weight:400}
+</style></head><body>
+<div class="back"><a href="./">← Tous les cours</a></div><header id="hd"><div class="w"><h1>Vidéos pas à pas</h1><p>Une vidéo par chapitre, avec des questions et les sous-titres à l'écran.</p><nav id="tabs" aria-label="Cours"></nav></div></header>
+<main class="w" id="m"><div class="vid"><div><video id="v" controls playsinline preload="metadata"></video><p id="er" class="no" role="alert"></p><h2 class="ti" id="ti"></h2><div class="parts" id="pa" role="group" aria-label="Aller à une partie"></div><div class="row"><button class="go" id="nx">Chapitre suivant</button><label>Vitesse <select id="sp" style="font:inherit;min-height:44px;padding:6px;color:inherit;background:var(--bg)"><option value="1">Normale</option><option value="1.25">1,25</option><option value="1.5">1,5</option></select></label></div></div><ol class="ch" id="ch"></ol></div></main>
+<footer class="w">Voix de synthèse Piper, d'après la base SIWIS (CC BY 4.0). Vidéos d'entraînement, non officielles : en cas de doute, ton cours a raison.</footer>
+<script src="videos.js"></script><script src="hls.light.min.js"></script><script>
+{
+const $=i=>document.getElementById(i),v=$('v'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';').replace(/ ([?:;!])/g,'\u00a0$1'),mn=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+// pos[id] = dernière position, vu[id] = regardée jusqu'au bout
+let S={pos:{},vu:{}},cur=null,co=null,h=null;const bad=()=>{$('er').textContent='La vidéo ne se charge pas. Vérifie ta connexion, puis recharge la page.'};try{S={...S,...JSON.parse(localStorage.getItem('videos-v1')||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem('videos-v1',JSON.stringify(S))}catch{}};
+function list(){$('tabs').innerHTML=VIDEOS.map(c=>`<a href="#${c.id}" ${c===co?'aria-current="page"':''}>${esc(c.n)} (${c.v.length})</a>`).join('');
+ $('ch').innerHTML=co.v.map(x=>`<li><button data-v="${x[0]}" ${x===cur?'aria-current="true"':''}><i>${S.vu[x[0]]?'✓':+x[0].split('-').pop()}</i><span>${esc(x[1])}${S.vu[x[0]]?'<small class="mut" style="color:inherit"> (vue)</small>':''}</span><small>${mn(x[2])}</small></button></li>`).join('')}
+function part(){if(!cur)return;let k=0;cur[3].forEach((p,i)=>{if(v.currentTime>=p[0]-.3)k=i});[...$('pa').children].forEach((b,i)=>i===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
+function open(id,play){co=VIDEOS.find(c=>c.v.some(x=>x[0]===id));cur=co.v.find(x=>x[0]===id);$('er').textContent='';document.querySelector('header').style.setProperty('--c',co.c);$('m').style.setProperty('--c',co.c);
+ const u='videos/'+id+'.m3u8',at=S.pos[id]>5&&S.pos[id]<cur[2]-15?S.pos[id]:0;if(h){h.destroy();h=null}v.pause();v.removeAttribute('src');v.load();v.poster='videos/'+id+'.jpg';
+ if(window.Hls&&Hls.isSupported()){h=new Hls({startPosition:at||-1,maxBufferLength:30});h.loadSource(u);h.attachMedia(v);let n=0;h.on(Hls.Events.ERROR,(e,d)=>{if(!d.fatal)return;if(d.type==='mediaError'&&n++<2)h.recoverMediaError();else bad()})}
+ else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=u;if(at)v.addEventListener('loadedmetadata',()=>{v.currentTime=at},{once:true})}
+ else bad();
+ $('ti').textContent=cur[1];$('pa').innerHTML=cur[3].map(p=>`<button data-t="${p[0]}"><b>${mn(p[0])}</b>${esc(p[1])}</button>`).join('');const i=co.v.indexOf(cur);$('nx').hidden=i===co.v.length-1;
+ v.playbackRate=+$('sp').value;list();part();if(at){const k=cur[3].findLastIndex?cur[3].findLastIndex(p=>p[0]<=at):0;[...$('pa').children].forEach((b,j)=>j===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
+ if(play)v.play().catch(()=>{});history.replaceState(null,'','#'+id)}
+const seek=t=>{const go=()=>{v.currentTime=t};if(v.readyState)go();else v.addEventListener('loadedmetadata',go,{once:true});v.play().catch(()=>{})};
+$('pa').onclick=e=>{const b=e.target.closest('button');if(b)seek(+b.dataset.t)};
+$('ch').onclick=e=>{const b=e.target.closest('button');if(b){open(b.dataset.v,true);if(innerWidth<900)v.scrollIntoView({block:'start'})}};
+$('nx').onclick=()=>open(co.v[co.v.indexOf(cur)+1][0],true);$('sp').onchange=()=>{v.playbackRate=+$('sp').value};v.onloadeddata=()=>{v.playbackRate=+$('sp').value};
+let last=0;v.ontimeupdate=()=>{part();if(Math.abs(v.currentTime-last)>4&&v.currentTime>1){last=v.currentTime;S.pos[cur[0]]=Math.round(last);if(!S.vu[cur[0]]&&last>cur[2]-20){S.vu[cur[0]]=1;list()}save()}};
+v.onerror=()=>{if(v.getAttribute('src')&&!h)bad()};
+v.onended=()=>{S.vu[cur[0]]=1;S.pos[cur[0]]=0;save();list()};
+function route(){const k=location.hash.slice(1),c=VIDEOS.find(c=>c.id===k);if(VIDEOS.some(c=>c.v.some(x=>x[0]===k)))return cur&&cur[0]===k?0:open(k);const t=c||VIDEOS[0];open((t.v.find(x=>!S.vu[x[0]])||t.v[0])[0])}
+addEventListener('hashchange',route);route();
+}
+</script></body></html>
